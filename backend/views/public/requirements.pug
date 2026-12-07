@@ -1,0 +1,271 @@
+include ./components/head
+include ./components/navbar
+include ./components/footer-strip
+include ./components/menu-script
+
+doctype html
+html(lang='es')
+  head
+    +publicHead('Requisitos de Registro - Portal de Empleo UP')
+    link(rel='stylesheet', href='/css/public-requirements.css')
+
+  +publicNavbar({ active: 'requirements', showLogin: true, showRegister: true })
+  //- ============================================================
+  //- HERO BANNER
+  //- ============================================================
+  .req-hero
+    .req-hero-inner
+      .req-hero-badge
+        .req-hero-badge-dot
+        | Convenios Universitarios &mdash; Universidad de Panamá
+
+      h1.req-hero-title
+        | Requisitos de Registro
+        br
+        | para Entidades
+
+      p.req-hero-desc
+        | Conecte su organización con el talento académico más preparado del país. Regístrese como entidad aliada del Portal de Empleo UP y publique sus vacantes de forma gratuita.
+
+      .req-hero-stats
+        .req-hero-stat
+          .req-hero-stat-icon
+            span.material-symbols-outlined.icon-fill-sm verified
+          div
+            .req-hero-stat-num 48&ndash;72h
+            .req-hero-stat-label Tiempo de aprobación
+
+        .req-hero-stat
+          .req-hero-stat-icon
+            span.material-symbols-outlined.icon-fill-sm groups
+          div
+            .req-hero-stat-num +15,000
+            .req-hero-stat-label Estudiantes disponibles
+
+        .req-hero-stat
+          .req-hero-stat-icon
+            span.material-symbols-outlined.icon-fill-sm work_history
+          div
+            .req-hero-stat-num Gratuito
+            .req-hero-stat-label Publicación de vacantes
+
+  //- ============================================================
+  //- CTA BAND
+  //- ============================================================
+  .cta-band
+    .cta-band-inner
+      .cta-band-text
+        h2 &iquest;Listo para colaborar con la UP?
+          p Siga el proceso y acceda al ecosistema de talento universitario más grande de Panamá.
+      a.btn-cta-primary(href='/register')
+        span.material-symbols-outlined.icon-fill rocket_launch
+        | Iniciar Registro Ahora
+
+  //- ============================================================
+  //- MAIN
+  //- ============================================================
+  main
+    .content-wrap
+
+      //- ---- PROCESO ----
+      section
+        .section-header
+          .section-header-icon.up-gradient-icon
+            span.material-symbols-outlined route
+          div
+            h2.section-title Proceso de Registro
+            p.section-subtitle Tres simples pasos para unirse a nuestra red de empresas aliadas
+
+        .timeline
+
+          .timeline-item
+            .timeline-left
+              .timeline-circle
+                span.material-symbols-outlined person_add
+              .timeline-line
+            .timeline-body
+              .timeline-step-tag Paso 01
+              h3.timeline-step-title Creacion de Cuenta
+              p.timeline-step-desc
+                | Complete el formulario de registro con el nombre comercial, RUC y ubicación de su entidad, además de las credenciales de acceso y los datos de la persona de contacto. Esta información será la base de su perfil en el portal.
+              .timeline-step-card
+                span.timeline-tag
+                  span.material-symbols-outlined.icon-sm schedule
+                  | ~10 minutos
+                span.timeline-tag
+                  span.material-symbols-outlined.icon-sm devices
+                  | Proceso en línea
+
+          .timeline-item
+            .timeline-left
+              .timeline-circle
+                span.material-symbols-outlined cloud_upload
+              .timeline-line
+            .timeline-body
+              .timeline-step-tag Paso 02
+              h3.timeline-step-title Carga de Documentos
+              p.timeline-step-desc
+                | Adjunte la documentación legal requerida para validar la identidad de su organización. Todos los archivos deben estar en formato PDF y no superar los 5MB por documento. Consulte la lista completa más abajo.
+              .timeline-step-card
+                span.timeline-tag
+                  span.material-symbols-outlined.icon-sm picture_as_pdf
+                  | Solo formato PDF
+                span.timeline-tag
+                  span.material-symbols-outlined.icon-sm storage
+                  | Max. 5MB por archivo
+
+          .timeline-item
+            .timeline-left
+              .timeline-circle
+                span.material-symbols-outlined verified
+            .timeline-body
+              .timeline-step-tag Paso 03
+              h3.timeline-step-title Revisión y Aprobación del Convenio
+              p.timeline-step-desc
+                | La Dirección de Vinculación con la Empresa de la Universidad de Panamá revisará los documentos enviados en un plazo de 48 a 72 horas hábiles. Al ser aprobado el convenio, recibirá una notificación al correo registrado confirmando la activación del mismo.
+              .timeline-step-card
+                span.timeline-tag
+                  span.material-symbols-outlined.requirements-icon-sm hourglass_empty
+                  | 48&ndash;72 horas hábiles
+                span.timeline-tag
+                  span.material-symbols-outlined.requirements-icon-sm mark_email_read
+                  | Notificación por correo
+
+      //- ---- DOCUMENTACION ----
+      section
+        .section-header
+          .section-header-icon.up-gradient-icon
+            span.material-symbols-outlined description
+          div
+            h2.section-title Documentacion Requerida
+            p.section-subtitle Prepare estos documentos antes de iniciar el registro
+
+        .docs-grid
+
+          .doc-card.up-surface-card
+            .doc-card-icon
+              span.material-symbols-outlined domain
+            div
+              .doc-card-title Registro Único de Contribuyente (RUC)
+              p.doc-card-desc Copia digitalizada del RUC vigente emitido por la Dirección General de Ingresos (DGI) de Panamá.
+              span.doc-card-required
+                span.material-symbols-outlined.requirements-icon-xs priority_high
+                | Obligatorio
+
+          .doc-card.up-surface-card
+            .doc-card-icon
+              span.material-symbols-outlined account_balance
+            div
+              .doc-card-title Aviso de Operaciones
+              p.doc-card-desc Documento emitido por el Ministerio de Comercio e Industrias (MICI) que acredita la operación legal de la empresa.
+              span.doc-card-required
+                span.material-symbols-outlined.requirements-icon-xs priority_high
+                | Obligatorio
+
+          .doc-card.up-surface-card
+            .doc-card-icon
+              span.material-symbols-outlined badge
+            div
+              .doc-card-title Cédula del Representante Legal
+              p.doc-card-desc Cédula de identidad personal vigente emitida por el Tribunal Electoral de la República de Panamá.
+              span.doc-card-required
+                span.material-symbols-outlined.requirements-icon-xs priority_high
+                | Obligatorio
+
+          .doc-card.up-surface-card
+            .doc-card-icon
+              span.material-symbols-outlined home_pin
+            div
+              .doc-card-title Comprobante de Domicilio Fiscal
+              p.doc-card-desc Factura de servicio público o contrato de arrendamiento comercial con una antigüedad máxima de 3 meses.
+              span.doc-card-required
+                span.material-symbols-outlined.requirements-icon-xs priority_high
+                | Obligatorio
+
+        .info-notice
+          .info-notice-icon
+            span.material-symbols-outlined info
+          p
+            | Todos los documentos deben cargarse en&nbsp;
+            strong formato PDF
+            | &nbsp;y no deben superar los&nbsp;
+            strong 5MB por archivo.&nbsp;
+            | Documentos ilegibles, vencidos o en otro formato serán rechazados automáticamente.
+
+      //- ---- FAQ ----
+      section
+        .section-header
+          .section-header-icon.up-gradient-icon
+            span.material-symbols-outlined.requirements-icon-fill help
+          div
+            h2.section-title Preguntas Frecuentes
+            p.section-subtitle Respuestas a las dudas más comunes sobre el proceso
+
+        .faq-list
+
+          .faq-item.open.up-surface-card
+            button.faq-question(onclick='toggleFaq(this)')
+              span &iquest;Cuánto tiempo tarda el proceso de aprobación?
+              span.faq-chevron.material-symbols-outlined expand_more
+            .faq-answer
+              | La Dirección de Vinculación con la Empresa de la UP revisa cada solicitud en un plazo de 48 a 72 horas hábiles desde que se recibe la documentación completa. En temporadas de alta demanda (inicio de semestre) este plazo puede extenderse a 5 días hábiles.
+
+          .faq-item.up-surface-card
+            button.faq-question(onclick='toggleFaq(this)')
+              span &iquest;Tiene algún costo registrar mi empresa?
+              span.faq-chevron.material-symbols-outlined expand_more
+            .faq-answer
+              | No. El registro y la publicación de vacantes en el Portal de Empleo UP es completamente gratuito para todas las entidades que mantengan un convenio activo con la Universidad de Panamá.
+
+          .faq-item.up-surface-card
+            button.faq-question(onclick='toggleFaq(this)')
+              span &iquest;Qué tipo de entidades pueden registrarse?
+              span.faq-chevron.material-symbols-outlined expand_more
+            .faq-answer
+              | Pueden registrarse empresas privadas, instituciones públicas, ONGs, firmas de consultoría y cualquier organización legalmente constituida en Panamá que desee contratar o realizar prácticas con estudiantes y egresados de la Universidad de Panamá.
+
+          .faq-item.up-surface-card
+            button.faq-question(onclick='toggleFaq(this)')
+              span &iquest;Cómo renuevo o actualizo los documentos vencidos?
+              span.faq-chevron.material-symbols-outlined expand_more
+            .faq-answer
+              | Puede actualizar sus documentos en cualquier momento desde su panel de empleador, en la sección &ldquo;Perfil &rsaquo; Estado del convenio&rdquo;. La Dirección de Vinculación revisará los nuevos documentos en el mismo plazo estándar.
+
+          .faq-item.up-surface-card
+            button.faq-question(onclick='toggleFaq(this)')
+              span &iquest;Necesito un convenio previo con la UP para registrarme?
+              span.faq-chevron.material-symbols-outlined expand_more
+            .faq-answer
+              | No es obligatorio tener un convenio preexistente. Al registrarse, la Dirección de Vinculación evaluará su solicitud e iniciará el proceso de convenio de cooperación institucional de forma paralela a su aprobación.
+
+      //- ---- SECOND CTA ----
+      section.requirements-cta
+        div.requirements-cta-orb-top
+        div.requirements-cta-orb-bottom
+        div.requirements-cta-content
+          span.requirements-cta-label Listo para comenzar
+          h2.requirements-cta-title Una sola plataforma,
+          h2.requirements-cta-title.requirements-cta-title-accent todo el talento UP
+          p.requirements-cta-description
+            | Acceda al banco de talentos de la universidad con más egresados del país. Inicie su registro hoy.
+          a.btn-cta-primary.requirements-cta-action(href='/register')
+            span.material-symbols-outlined.requirements-cta-icon rocket_launch
+            | Comenzar mi Registro
+
+  +publicFooterStrip()
+
+  //- ============================================================
+  //- SCRIPTS
+  //- ============================================================
+  +publicMenuScript()
+  script.
+    function toggleFaq(btn) {
+      var item = btn.closest('.faq-item');
+      var isOpen = item.classList.contains('open');
+      // Close all
+      document.querySelectorAll('.faq-item').forEach(function(el) {
+        el.classList.remove('open');
+      });
+      // Open clicked if it was closed
+      if (!isOpen) item.classList.add('open');
+    }

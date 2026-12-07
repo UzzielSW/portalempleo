@@ -1,0 +1,26 @@
+mixin applicationRow(config)
+  .app-row(data-status=config.status onclick=config.rowOnclick)
+    div
+      .app-job-title= config.title
+      .app-job-meta
+        span.material-symbols-outlined location_on
+        != config.meta
+    .app-company
+      .co-logo(class=config.logoClass)= config.logo
+      .co-name= config.company
+    div
+      .app-date= config.date
+      .app-days= config.days
+    .progress-timeline
+      each step in config.steps
+        .pt-step(class=step)
+    span.status-badge(class=config.statusClass)
+      .status-dot
+      | #{config.statusLabel}
+    .row-actions
+      button.row-btn.row-btn-primary(onclick=config.viewOnclick)
+        | Ver
+        span.material-symbols-outlined(class=config.actionIconClass) arrow_forward
+      if config.withdraw
+        button.row-btn-icon(onclick='event.stopPropagation()' title='Retirar postulacion')
+          span.material-symbols-outlined close

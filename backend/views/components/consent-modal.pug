@@ -1,0 +1,54 @@
+mixin consentModal(config)
+  #consent-modal.modal-overlay(class=config.rootClass)
+    .modal-box
+      .modal-header
+        .modal-header-icon
+          span.material-symbols-outlined= config.icon
+        div
+          .modal-header-title Consentimiento de Uso de Datos
+          .modal-header-sub Portal de Empleo UP &mdash; Universidad de Panama
+      .modal-body
+        p.modal-intro
+          | #{config.introBefore}
+          strong Ley 81 de 2019 sobre Proteccion de Datos Personales
+          | &nbsp;de la Republica de Panama.
+        .modal-section-title
+          span.material-symbols-outlined info
+          | Que datos recopilamos
+        ul.modal-text(class=config.dataListClass)
+          each item in config.dataItems
+            li= item
+        .modal-section-title
+          span.material-symbols-outlined manage_accounts
+          | Como usamos sus datos
+        ul.modal-text(class=config.usageListClass)
+          each item in config.usageItems
+            li= item
+        .modal-section-title
+          span.material-symbols-outlined shield_lock
+          | Sus derechos
+        p.modal-text
+          | #{config.rightsBefore}
+          a(class=config.emailClass href='mailto:privacidad@up.ac.pa') privacidad@up.ac.pa
+          | #{config.rightsAfter}
+        .modal-highlight
+          span.material-symbols-outlined lock
+          | #{config.highlight}
+      .modal-footer
+        .modal-check-row
+          input#check-consent(type='checkbox' onchange='updateAccept()')
+          label.modal-check-label(for='check-consent')
+            | He leido y acepto el&nbsp;
+            a(href='#') Aviso de Privacidad
+            | &nbsp;y #{config.consentText} segun lo descrito anteriormente.
+        .modal-check-row
+          input#check-terms(type='checkbox' onchange='updateAccept()')
+          label.modal-check-label(for='check-terms')
+            | Acepto los&nbsp;
+            a(href='#') Terminos y Condiciones de Uso
+            | &nbsp;del Portal de Empleo UP#{config.termsSuffix}.
+        .modal-actions
+          button#btn-accept.btn-accept(onclick='acceptConsent()' disabled)
+            span.material-symbols-outlined(class=config.acceptIconClass) check_circle
+            | Acepto y Continuar
+          button.btn-decline(onclick='declineConsent()') No acepto

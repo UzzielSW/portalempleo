@@ -1,0 +1,20 @@
+mixin cardHeader(config)
+  .card-header
+    .card-header-left
+      .card-header-icon
+        span.material-symbols-outlined= config.icon
+      .card-header-title= config.title
+    if config.action
+      if config.action.href
+        a.card-action(href=config.action.href)
+          if config.action.iconAfter
+            | #{config.action.label}
+            span.material-symbols-outlined(class=config.action.iconClass)= config.action.icon
+          else
+            span.material-symbols-outlined(class=config.action.iconClass)= config.action.icon
+            | #{config.action.label}
+      else
+        button.card-action
+          span.material-symbols-outlined(class=config.action.iconClass)= config.action.icon
+          if config.action.label
+            | #{config.action.label}

@@ -1,0 +1,352 @@
+include ./components/head
+include ./components/navbar
+include ./components/footer-strip
+include ./components/menu-script
+
+doctype html
+html(lang='es')
+  head
+    +publicHead('Registro - Portal de Empleo UP')
+    link(rel='stylesheet', href='/css/public-register.css')
+    link(rel='stylesheet', href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css')
+
+  +publicNavbar({ active: 'none', showAuthButtons: true })
+
+  main
+    .reg-wrap
+
+      //- PAGE HEADER
+      .page-header
+        .page-header-logo-wrap
+          .page-header-logo-bg
+            img.page-header-logo(src='/images/Portal-logo.png' alt='Portal de Empleo UP')
+        h1#registration-title.page-title Registro de Estudiante / Egresado
+
+      //- FORM CARD
+      .form-card.up-surface-card
+        form#registration-form(action='/registro/candidato' method='POST' onsubmit='handleSubmit(event)')
+          .registration-role-section
+            .fw
+              label.fl(for='registration-type') Tipo de registro
+                span *
+              .fi-wrap
+                span.fi.material-symbols-outlined person_pin
+                select#registration-type.fselect(name='estamento' required)
+                  option(value='estudiante' selected) Estudiante / Egresado
+                  option(value='empresa') Empresa
+            .form-divider
+
+          fieldset#candidate-fields.form-section.candidate-only
+            .section-heading
+              .section-heading-icon
+                span.material-symbols-outlined school
+              div
+                .section-heading-title Registro de Estudiante o Egresado
+            .fg.form-grid-single
+              .fw
+                label.fl(for='candidate-email') Correo electrónico
+                  span *
+                .fi-wrap
+                  span.fi.material-symbols-outlined mail
+                  input#candidate-email.finput(
+                    type='email' name='email'
+                    placeholder='correo@ejemplo.com'
+                    required autocomplete='email'
+                  )
+            .fg.form-grid-single.form-grid-spaced
+              .fw
+                label.fl(for='candidate-cedula') Cédula
+                  span *
+                .fi-wrap
+                  span.fi.material-symbols-outlined badge
+                  input#candidate-cedula.finput(
+                    type='text' name='cedula'
+                    placeholder='8-888-8888'
+                    required autocomplete='off'
+                  )
+            .fg.fg-2.form-grid-spaced
+              .fw
+                label.fl(for='candidate-password') Contraseña
+                  span *
+                .fi-wrap
+                  span.fi.material-symbols-outlined lock
+                  input#candidate-password.finput.field-password(
+                    type='password' name='password'
+                    placeholder='Mínimo 8 caracteres'
+                    required minlength='8' autocomplete='new-password'
+                  )
+                  button.password-toggle(type='button' onclick='togglePw("candidate-password","icon-candidate-pw")' aria-label='Ver contraseña')
+                    span#icon-candidate-pw.material-symbols-outlined.password-toggle-icon visibility
+              .fw
+                label.fl(for='candidate-confirm-password') Confirmar contraseña
+                  span *
+                .fi-wrap
+                  span.fi.material-symbols-outlined lock_reset
+                  input#candidate-confirm-password.finput.field-password(
+                    type='password' name='confirm_password'
+                    placeholder='Repite tu contraseña'
+                    required minlength='8' autocomplete='new-password'
+                  )
+                  button.password-toggle(type='button' onclick='togglePw("candidate-confirm-password","icon-candidate-cpw")' aria-label='Ver contraseña')
+                    span#icon-candidate-cpw.material-symbols-outlined.password-toggle-icon visibility
+
+          //- 1. ACCESO Y CONTACTO
+          fieldset.form-section.employer-only(hidden disabled)
+            .section-heading
+              .section-heading-icon
+                span.material-symbols-outlined lock
+              div
+                .section-heading-label Seccion 1
+                .section-heading-title Acceso y Persona de Contacto
+            .fg.fg-2
+              .fw
+                label.fl(for='contact_person') Nombre completo
+                  span *
+                .fi-wrap
+                  span.fi.material-symbols-outlined badge
+                  input#contact_person.finput(type='text' name='contact_person' placeholder='Representante Legal o RRHH' required)
+              .fw
+                label.fl(for='phone') Teléfono
+                  span *
+                .fi-wrap
+                  span.fi.material-symbols-outlined call
+                  input#phone.finput(type='tel' name='phone' placeholder='+507 0000-0000' required)
+            .fg.form-grid-single.form-grid-spaced
+              .fw
+                label.fl(for='email') Correo electrónico
+                  span *
+                .fi-wrap
+                  span.fi.material-symbols-outlined mail
+                  input#email.finput(
+                    type='email' name='email'
+                    placeholder='contacto@empresa.com.pa'
+                    required autocomplete='email'
+                  )
+            .fg.fg-2.form-grid-spaced
+              .fw
+                label.fl(for='password') Contraseña
+                  span *
+                .fi-wrap
+                  span.fi.material-symbols-outlined lock
+                  input#password.finput.field-password(
+                    type='password' name='password'
+                    placeholder='Minimo 8 caracteres'
+                    required minlength='8' oninput='checkStrength(this.value)'
+                  )
+                  button.password-toggle(type='button' onclick='togglePw("password","icon-pw")' aria-label='Ver contraseña')
+                    span#icon-pw.material-symbols-outlined.password-toggle-icon visibility
+                .pw-strength
+                  .pw-bar#bar1
+                  .pw-bar#bar2
+                  .pw-bar#bar3
+                  .pw-bar#bar4
+                p#pw-label.pw-label Ingrese su contraseña
+              .fw
+                label.fl(for='confirm_password') Confirmar contraseña
+                  span *
+                .fi-wrap
+                  span.fi.material-symbols-outlined lock_reset
+                  input#confirm_password.finput.field-password(
+                    type='password' name='confirm_password'
+                    placeholder='Repita su contraseña'
+                    required minlength='8'
+                  )
+                  button.password-toggle(type='button' onclick='togglePw("confirm_password","icon-cpw")' aria-label='Ver contraseña')
+                    span#icon-cpw.material-symbols-outlined.password-toggle-icon visibility
+          //- 2. INFORMACION DE LA EMPRESA
+          fieldset.form-section.employer-only(hidden disabled)
+            .section-heading
+              .section-heading-icon
+                span.material-symbols-outlined business
+              div
+                .section-heading-label Seccion 2
+                .section-heading-title Información de la Empresa
+            .fg.fg-2
+              .fw
+                label.fl(for='company_name') Nombre comercial
+                  span *
+                .fi-wrap
+                  span.fi.material-symbols-outlined storefront
+                  input#company_name.finput(type='text' name='company_name' placeholder='Nombre comercial de la empresa' required)
+              .fw
+                label.fl(for='ruc') R.U.C.
+                  span *
+                .fi-wrap
+                  span.fi.material-symbols-outlined tag
+                  input#ruc.finput(type='text' name='ruc' placeholder='8-000-0000 DV 00' required)
+            .fg.form-grid-single.form-grid-spaced
+              .fw
+                label.fl(for='about') Descripcion de la empresa #[span.required-mark *]
+                .fi-wrap.field-align-start
+                  span.fi.fi-top.material-symbols-outlined notes
+                  textarea#about.ftarea(name='about' placeholder='Breve descripcion de su organizacion, sector y actividad principal...' rows='3' required)
+            .fg.form-grid-single.form-grid-spaced
+              .fw
+                label.fl(for='website') Sitio web
+                  span *
+                .fi-wrap
+                  span.fi.material-symbols-outlined language
+                  input#website.finput(type='url' name='website' placeholder='https://www.empresa.com.pa' required)
+
+          //- 3. UBICACION
+          fieldset.form-section.employer-only(hidden disabled)
+            .section-heading
+              .section-heading-icon
+                span.material-symbols-outlined location_on
+              div
+                .section-heading-label Seccion 3
+                .section-heading-title Ubicacion de la Empresa
+            .fg.form-grid-single.form-grid-spaced
+              .fw
+                p#map-help.map-help Haz clic en el mapa o arrastra el marcador para seleccionar la ubicación.
+                #business-map.location-map(tabindex='0' role='region' aria-label='Mapa para seleccionar la ubicación exacta del negocio' aria-describedby='map-help map-selection-status')
+                p#map-selection-status.map-selection-status(role='status' aria-live='polite') Selecciona la ubicación del negocio en el mapa.
+                input#latitude(type='hidden' name='latitude')
+                input#longitude(type='hidden' name='longitude')
+
+          //- CHECKBOXES
+          fieldset.checks-section.employer-only(hidden disabled)
+            .check-row
+              input#terminos(type='checkbox' name='terminos' required)
+              label.check-label(for='terminos')
+                | Acepto los&nbsp;
+                a(href='#') terminos y condiciones
+                | &nbsp;y la&nbsp;
+                a(href='#') politica de privacidad
+                | &nbsp;del Portal de Empleo UP.
+
+          //- SUBMIT
+          .form-footer
+            button.btn-submit(type='submit')
+              span.material-symbols-outlined.submit-icon how_to_reg
+              | Registrarse Ahora
+
+  +publicFooterStrip()
+
+  +publicMenuScript()
+
+  script(src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js')
+  script.
+    const registrationForm = document.getElementById('registration-form');
+    const registrationType = document.getElementById('registration-type');
+    const registrationTitle = document.getElementById('registration-title');
+    const candidateSection = document.getElementById('candidate-fields');
+    const employerSections = document.querySelectorAll('.employer-only');
+
+    function togglePw(id,iconId){
+      var inp=document.getElementById(id);
+      var ic=document.getElementById(iconId);
+      if(inp.type==='password'){inp.type='text';ic.textContent='visibility_off';}
+      else{inp.type='password';ic.textContent='visibility';}
+    }
+
+    function checkStrength(val){
+      var bars=[document.getElementById('bar1'),document.getElementById('bar2'),document.getElementById('bar3'),document.getElementById('bar4')];
+      var label=document.getElementById('pw-label');
+      bars.forEach(function(b){b.className='pw-bar';});
+      label.className='pw-label';
+      if(val.length===0){label.textContent='Ingrese su contraseña';return;}
+      var score=0;
+      if(val.length>=8)score++;
+      if(val.length>=12)score++;
+      if(/[A-Z]/.test(val)&&/[0-9]/.test(val))score++;
+      if(/[^A-Za-z0-9]/.test(val))score++;
+      var cls=score<=1?'weak':score<=2?'medium':'strong';
+      var lbl=score<=1?'Débil':score<=2?'Moderada':'Fuerte';
+      for(var i=0;i<score;i++)bars[i].classList.add(cls);
+      label.textContent='Seguridad: '+lbl;
+      label.classList.add(cls);
+    }
+
+    const latitudeInput = document.getElementById('latitude');
+    const longitudeInput = document.getElementById('longitude');
+    const mapSelectionStatus = document.getElementById('map-selection-status');
+    let businessMap = null;
+    let businessMarker = null;
+
+    function updateBusinessLocation(latlng) {
+      latitudeInput.value = latlng.lat.toFixed(6);
+      longitudeInput.value = latlng.lng.toFixed(6);
+      mapSelectionStatus.textContent = 'Ubicación seleccionada: ' + latitudeInput.value + ', ' + longitudeInput.value;
+      mapSelectionStatus.classList.remove('error');
+    }
+
+    function placeBusinessMarker(latlng) {
+      if (!businessMarker) {
+        businessMarker = L.marker(latlng, { draggable: true }).addTo(businessMap);
+        businessMarker.on('dragend', function() {
+          updateBusinessLocation(businessMarker.getLatLng());
+        });
+      } else {
+        businessMarker.setLatLng(latlng);
+      }
+
+      updateBusinessLocation(latlng);
+    }
+
+    function initializeBusinessMap() {
+      if (typeof L === 'undefined') {
+        mapSelectionStatus.textContent = 'No se pudo cargar el mapa. Verifica tu conexión e inténtalo nuevamente.';
+        return;
+      }
+
+      if (!businessMap) {
+        businessMap = L.map('business-map').setView([8.9824, -79.5199], 14);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          maxZoom: 19,
+          attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+        }).addTo(businessMap);
+        businessMap.on('click', function(event) {
+          placeBusinessMarker(event.latlng);
+        });
+      }
+
+      requestAnimationFrame(function() {
+        businessMap.invalidateSize();
+      });
+    }
+
+    function updateRegistrationType() {
+      var isEmployer = registrationType.value === 'empresa';
+
+      candidateSection.hidden = isEmployer;
+      candidateSection.disabled = isEmployer;
+
+      employerSections.forEach(function(section) {
+        section.hidden = !isEmployer;
+        section.disabled = !isEmployer;
+      });
+
+      registrationTitle.textContent = isEmployer
+        ? 'Registro de Empresa'
+        : 'Registro de Estudiante / Egresado';
+      registrationForm.action = isEmployer ? '/registro/empleador' : '/registro/candidato';
+
+      if (isEmployer) initializeBusinessMap();
+    }
+
+    registrationType.addEventListener('change', updateRegistrationType);
+    updateRegistrationType();
+
+    //---------------------------------------------
+
+    function handleSubmit(e){
+      var isEmployer = registrationType.value === 'empresa';
+
+      if(isEmployer && (!latitudeInput.value || !longitudeInput.value)){
+        e.preventDefault();
+        mapSelectionStatus.textContent = typeof L === 'undefined'
+          ? 'No se pudo cargar el mapa. Verifica tu conexión e inténtalo nuevamente.'
+          : 'Selecciona la ubicación exacta del negocio en el mapa.';
+        mapSelectionStatus.classList.add('error');
+        var businessMapElement = document.getElementById('business-map');
+        businessMapElement.scrollIntoView({behavior:'smooth',block:'center'});
+        businessMapElement.focus();
+        return;
+      }
+
+      var pw=document.getElementById(isEmployer ? 'password' : 'candidate-password').value;
+      var cpw=document.getElementById(isEmployer ? 'confirm_password' : 'candidate-confirm-password').value;
+      if(pw!==cpw){e.preventDefault();alert('Las contraseñas no coinciden.');return;}
+    }
+

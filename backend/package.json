@@ -1,0 +1,44 @@
+{
+  "name": "backend",
+  "version": "0.0.1",
+  "main": "bin/www",
+  "private": true,
+  "type": "module",
+  "author": "Brayan Puyol",
+  "description": "Backend en Express para Portal de Empleo UP",
+  "scripts": {
+    "start": "node ./bin/www",
+    "start:api": "node ./bin/www-api",
+    "dev": "nodemon ./bin/www",
+    "dev:api": "nodemon ./bin/www-api",
+    "pm2:start": "pm2 start ecosystem.config.cjs --only PortalEmpleoUP --env development",
+    "pm2:start:prod": "pm2 start ecosystem.config.cjs --only PortalEmpleoUP --env production",
+    "pm2:stop": "pm2 stop ecosystem.config.cjs --only PortalEmpleoUP --env development",
+    "pm2:restart": "pm2 restart ecosystem.config.cjs --only PortalEmpleoUP --env development",
+    "pm2:delete": "pm2 delete ecosystem.config.cjs --only PortalEmpleoUP --env development",
+    "pm2:logs": "pm2 logs portalempleo",
+    "pm2:monit": "pm2 monit",
+    "tailwind:build": "tailwindcss -i ./public/css/tailwind.css -o ./public/css/output.css --minify",
+    "tailwind:watch": "tailwindcss -i ./public/css/tailwind.css -o ./public/css/output.css --watch"
+  },
+  "dependencies": {
+    "connect-flash": "^0.1.1",
+    "cookie-parser": "~1.4.7",
+    "cors": "^2.8.6",
+    "debug": "^4.4.3",
+    "dotenv": "^18.0.3",
+    "express": "^5.2.1",
+    "express-session": "^1.19.0",
+    "http-errors": "~2.0.1",
+    "morgan": "^1.12.1",
+    "oracledb": "^7.0.1",
+    "passport": "^0.7.0",
+    "passport-local": "^1.0.0",
+    "pug": "^3.0.4"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.3",
+    "playwright": "^1.64.1",
+    "tailwindcss": "^4.3.3"
+  }
+}

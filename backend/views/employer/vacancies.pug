@@ -1,0 +1,394 @@
+doctype html
+html(lang='es')
+  head
+    meta(charset='UTF-8')
+    meta(name='viewport', content='width=device-width, initial-scale=1.0')
+    title Gestion de Vacantes - Portal de Empleo UP
+    link(rel='stylesheet', href='/css/panel-common.css')
+    link(rel='stylesheet', href='/css/employer/vacancies.css')
+    link(rel='preconnect', href='https://fonts.googleapis.com')
+    link(rel='preconnect', href='https://fonts.gstatic.com', crossorigin)
+    link(href='https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=DM+Sans:wght@400;500;600&display=swap', rel='stylesheet')
+    link(rel='stylesheet', href='https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200')
+    link(rel="icon", type="image/x-icon", href="/images/favicon.ico")
+  include ../components/panel-topbar.pug
+  +panelTopbar({
+    logoClass: 'vacancies-inline-1',
+    navItems: [
+      { href: '/employer/profile', label: 'Perfil' },
+      { href: '/employer/vacancies', label: 'Vacantes', active: true },
+      { href: '/employer/candidates', label: 'Candidatos' }
+    ],
+    notificationIconClass: 'vacancies-inline-3',
+    userInfoClass: 'vacancies-inline-4',
+    userRoleClass: 'topbar-user-sub',
+    avatarClass: 'topbar-avatar',
+    userName: 'Admin Reclutamiento',
+    userRole: 'Tech Solutions S.A.',
+    avatar: 'TS'
+  })
+
+  //- MAIN
+  main.main-content
+
+    //- PAGE HEADER
+    .page-header
+      div
+        h1.page-title Gestion de Vacantes
+        .page-subtitle Administra tus ofertas laborales activas y revisa las aplicaciones del talento UP.
+
+    //- SUBNAV
+    .subnav
+      button.subnav-btn.active#btn-publicadas(onclick='switchView("publicadas")')
+        span.material-symbols-outlined list_alt
+        | Vacantes Publicadas
+      button.subnav-btn#btn-crear(onclick='switchView("crear")')
+        span.material-symbols-outlined add_circle
+        | Crear Vacante
+
+    //- ===== VIEW: PUBLICADAS =====
+    #view-publicadas.view.active
+
+      .vac-toolbar
+        .vac-search
+          span.material-symbols-outlined search
+          input(type='text' placeholder='Buscar por cargo o empresa...')
+        .filter-select-wrap
+          span.material-symbols-outlined.fsi sort
+          select.filter-select
+            option Mas recientes
+            option Mas postulaciones
+            option Cierre proximo
+          span.material-symbols-outlined.fchev expand_more
+
+      .status-tabs
+        button.status-tab.active
+          | Todas
+          span.tab-count 12
+        button.status-tab
+          span.vacancies-inline-9()
+          | Activas
+          span.tab-count 8
+        button.status-tab
+          span.vacancies-inline-10()
+          | En Pausa
+          span.tab-count 2
+        button.status-tab
+          span.vacancies-inline-11()
+          | Borrador
+          span.tab-count 1
+        button.status-tab
+          span.vacancies-inline-12()
+          | Cerradas
+          span.tab-count 1
+
+      .table-card
+        .table-head
+          .th Titulo del Puesto
+          .th Publicacion / Cierre
+          .th Candidatos
+          .th Estado
+          .th Acciones
+
+        include ../components/vacancy-row.pug
+        +vacancyRow({ title: 'Desarrollador Frontend React', company: 'Tech Solutions S.A. &middot; FIEC', date: '01 Nov, 2025', closing: 'Cierra: 30 Nov, 2025', candidates: '38', progressClass: 'vacancies-inline-14', barClass: 'vacancies-inline-15', progressLabel: '38 / 50 cupos', statusClass: 'sb-active', statusLabel: 'Activa', actions: [{ title: 'Editar', onclick: 'switchView("crear")', icon: 'edit' }, { title: 'Pausar', icon: 'pause_circle' }, { title: 'Eliminar', class: 'danger', icon: 'delete' }] })
+        +vacancyRow({ title: 'Analista de Datos', company: 'Tech Solutions S.A. &middot; FIEC / FAECO', date: '25 Oct, 2025', closing: 'Cierra: 15 Dic, 2025', candidates: '21', progressClass: 'vacancies-inline-17', barClass: 'vacancies-inline-18', progressLabel: '21 / 50 cupos', statusClass: 'sb-active', statusLabel: 'Activa', actions: [{ title: 'Editar', onclick: 'switchView("crear")', icon: 'edit' }, { title: 'Pausar', icon: 'pause_circle' }, { title: 'Eliminar', class: 'danger', icon: 'delete' }] })
+        +vacancyRow({ title: 'Pasante de Marketing Digital', company: 'Tech Solutions S.A. &middot; FAECO', date: '20 Oct, 2025', closing: 'Cierra: 10 Dic, 2025', candidates: '12', progressClass: 'vacancies-inline-20', barClass: 'vacancies-inline-21', progressLabel: '12 / 50 cupos', statusClass: 'sb-active', statusLabel: 'Activa', actions: [{ title: 'Editar', onclick: 'switchView("crear")', icon: 'edit' }, { title: 'Pausar', icon: 'pause_circle' }, { title: 'Eliminar', class: 'danger', icon: 'delete' }] })
+        +vacancyRow({ title: 'Cloud Data Engineer', company: 'Tech Solutions S.A. &middot; FIEC', date: '10 Oct, 2025', closing: 'Sin fecha limite', candidates: '9', progressClass: 'vacancies-inline-23', barClass: 'vacancies-inline-24', progressLabel: '9 / 50 cupos', statusClass: 'sb-paused', statusLabel: 'En Pausa', actions: [{ title: 'Editar', onclick: 'switchView("crear")', icon: 'edit' }, { title: 'Activar', icon: 'play_circle' }, { title: 'Eliminar', class: 'danger', icon: 'delete' }] })
+        +vacancyRow({ title: 'Soporte Tecnico TI', company: 'Tech Solutions S.A. &middot; FIEC', date: '05 Oct, 2025', closing: 'Sin fecha limite', candidateClass: 'vacancies-inline-26', candidates: '0', progressClass: 'vacancies-inline-27', barClass: 'vacancies-inline-28', progressLabel: 'Sin publicar aun', statusClass: 'sb-draft', statusLabel: 'Borrador', actions: [{ title: 'Editar', onclick: 'switchView("crear")', icon: 'edit' }, { title: 'Publicar', icon: 'publish' }, { title: 'Eliminar', class: 'danger', icon: 'delete' }] })
+
+        include ../components/table-footer.pug
+        +tableFooter({
+          infoBefore: 'Mostrando 5 de 12 vacantes',
+          infoMiddle: '',
+          infoAfter: '',
+          pages: [
+            { icon: 'chevron_left', iconClass: 'vacancies-inline-29', disabled: true },
+            { label: '1', class: 'active' },
+            { label: '2' },
+            { label: '3' },
+            { icon: 'chevron_right', iconClass: 'vacancies-inline-30' }
+          ]
+        })
+
+    //- ===== VIEW: CREAR VACANTE =====
+    #view-crear.view
+      .create-layout
+
+        //- FORM SECTIONS
+        .form-sections
+
+          //- SECCION 1: INFORMACION DEL PUESTO
+          .form-section
+            .fs-header
+              .fs-header-icon
+                span.material-symbols-outlined work
+              div
+                .fs-title Informacion del Puesto
+                .fs-subtitle Datos principales de la oferta laboral
+            .fs-body
+              .form-group
+                label.form-label Titulo de la Vacante
+                input.form-input(type='text' placeholder='Ej. Desarrollador Fullstack Senior (React/Node.js)')
+              .form-group
+                label.form-label Descripcion de la Vacante
+                textarea.form-textarea(placeholder='Describa las responsabilidades principales, el equipo y la mision del rol...' rows='5')
+              .form-group
+                label.form-label Modalidad de Trabajo
+                .modality-grid
+                  label.modality-opt.selected
+                    input(type='radio' name='modalidad' value='presencial' checked)
+                    .modality-icon
+                      span.material-symbols-outlined corporate_fare
+                    .modality-label Presencial
+                  label.modality-opt
+                    input(type='radio' name='modalidad' value='hibrido')
+                    .modality-icon
+                      span.material-symbols-outlined home_work
+                    .modality-label Hibrido
+                  label.modality-opt
+                    input(type='radio' name='modalidad' value='remoto')
+                    .modality-icon
+                      span.material-symbols-outlined cloud
+                    .modality-label Remoto
+              .form-group
+                label.form-label Tipo de Jornada
+                .jornada-grid
+                  label.jornada-opt.selected
+                    input(type='checkbox' checked)
+                    .jornada-label Tiempo Completo
+                  label.jornada-opt
+                    input(type='checkbox')
+                    .jornada-label Tiempo Parcial
+                  label.jornada-opt
+                    input(type='checkbox')
+                    .jornada-label Por Horas
+                  label.jornada-opt
+                    input(type='checkbox')
+                    .jornada-label Contrato
+
+          //- SECCION 2: REQUISITOS
+          .form-section
+            .fs-header
+              .fs-header-icon
+                span.material-symbols-outlined checklist
+              div
+                .fs-title Requisitos
+                .fs-subtitle Perfil academico y profesional requerido
+            .fs-body
+              .form-grid-2
+                .form-group
+                  label.form-label Nivel Academico Minimo
+                  select.form-select
+                    option Estudiante de Licenciatura
+                    option Egresado / Licenciatura
+                    option Tecnico Superior
+                    option Maestria
+                    option Doctorado
+                .form-group
+                  label.form-label Años de Experiencia
+                  input.form-input(type='number' placeholder='Ej. 2' min='0')
+              .form-group
+                label.form-label Idiomas Requeridos
+                .tags-input-wrap
+                  span.tag-pill
+                    | Español (Nativo)
+                    button.tag-remove &times;
+                  span.tag-pill
+                    | Ingles Avanzado
+                    button.tag-remove &times;
+                  input.tags-input(type='text' placeholder='Anadir idioma...')
+              .form-group
+                label.form-label Habilidades Tecnicas
+                .tags-input-wrap#skills-wrap
+                  span.tag-pill
+                    | React.js
+                    button.tag-remove &times;
+                  span.tag-pill
+                    | Node.js
+                    button.tag-remove &times;
+                  span.tag-pill
+                    | SQL
+                    button.tag-remove &times;
+                  input.tags-input(type='text' placeholder='Anadir habilidad...' id='skill-input')
+
+          //- SECCION 3: DETALLES DE LA OFERTA
+          .form-section
+            .fs-header
+              .fs-header-icon
+                span.material-symbols-outlined redeem
+              div
+                .fs-title Detalles de la Oferta
+                .fs-subtitle Compensacion, beneficios y ubicacion
+            .fs-body
+              .form-group
+                label.form-label Rango Salarial (USD / mes)
+                  span.form-label-opt (opcional)
+                .salary-wrap
+                  input.form-input(type='number' placeholder='Minimo Ej. 800')
+                  .salary-sep &mdash;
+                  input.form-input(type='number' placeholder='Maximo Ej. 1500')
+                p.form-hint Si no deseas especificar, se mostrara "A convenir".
+              .form-group
+                label.form-label Beneficios Ofrecidos
+                .benefits-chips
+                  label.benefit-chip.selected(onclick='this.classList.toggle("selected")')
+                    span.material-symbols-outlined health_and_safety
+                    | Seguro Medico
+                  label.benefit-chip(onclick='this.classList.toggle("selected")')
+                    span.material-symbols-outlined laptop_mac
+                    | Equipo Tech
+                  label.benefit-chip.selected(onclick='this.classList.toggle("selected")')
+                    span.material-symbols-outlined school
+                    | Capacitacion
+                  label.benefit-chip(onclick='this.classList.toggle("selected")')
+                    span.material-symbols-outlined fitness_center
+                    | Gym / Bienestar
+                  label.benefit-chip(onclick='this.classList.toggle("selected")')
+                    span.material-symbols-outlined payments
+                    | Bono Desempeno
+                  label.benefit-chip(onclick='this.classList.toggle("selected")')
+                    span.material-symbols-outlined directions_bus
+                    | Transporte
+                  label.benefit-chip(onclick='this.classList.toggle("selected")')
+                    span.material-symbols-outlined lunch_dining
+                    | Alimentacion
+                  label.benefit-chip(onclick='this.classList.toggle("selected")')
+                    span.material-symbols-outlined home_work
+                    | Trabajo Flexible
+              .form-group
+                label.form-label Ubicacion Exacta
+                  span.form-label-opt (si aplica)
+                input.form-input(type='text' placeholder='Ej. Costa del Este, Torre Globalbank, Piso 12')
+
+          //- SECCION 4: CONFIGURACION
+          .form-section
+            .fs-header
+              .fs-header-icon
+                span.material-symbols-outlined settings
+              div
+                .fs-title Configuracion de la Publicacion
+                .fs-subtitle Parametros de visibilidad y cupos
+            .fs-body
+              .form-grid-2
+                .form-group
+                  label.form-label Fecha de Cierre
+                  input.form-input(type='date')
+                  p.form-hint La vacante se ocultara automaticamente despues de esta fecha.
+                .form-group
+                  label.form-label Limite de Postulaciones
+                  input.form-input(type='number' placeholder='Ej. 50' min='1')
+                  p.form-hint Dejar vacio para aceptar postulaciones ilimitadas.
+
+          //- FORM ACTIONS
+          .form-actions
+            button.btn-draft
+              span.material-symbols-outlined.vacancies-inline-32() draft
+              | Guardar Borrador
+            button.btn-preview
+              span.material-symbols-outlined.vacancies-inline-33() preview
+              | Vista Previa
+            button.btn-publish
+              span.material-symbols-outlined send
+              | Publicar Vacante
+
+        //- FORM SIDEBAR
+        .form-sidebar
+
+          //- PREVIEW
+          .preview-card
+            div.vacancies-inline-34() Vista previa del candidato
+            .preview-job-title Desarrollador Fullstack Senior
+            .preview-company Tech Solutions S.A.
+            .preview-tags
+              span.preview-tag.pt-blue Tiempo Completo
+              span.preview-tag.pt-gold Presencial
+            .preview-desc Descripcion de la vacante aparecera aqui al completar el formulario...
+
+          //- CHECKLIST
+          .sidebar-card
+            .sc-title
+              span.material-symbols-outlined checklist
+              | Completitud
+            .checklist-item
+              .ci-icon.ci-done
+                span.material-symbols-outlined check
+              span.ci-text-done Titulo del puesto
+            .checklist-item
+              .ci-icon.ci-done
+                span.material-symbols-outlined check
+              span.ci-text-done Modalidad seleccionada
+            .checklist-item
+              .ci-icon.ci-pending
+                span.material-symbols-outlined radio_button_unchecked
+              span.ci-text-pending Descripcion del puesto
+            .checklist-item
+              .ci-icon.ci-pending
+                span.material-symbols-outlined radio_button_unchecked
+              span.ci-text-pending Requisitos academicos
+            .checklist-item
+              .ci-icon.ci-pending
+                span.material-symbols-outlined radio_button_unchecked
+              span.ci-text-pending Fecha de cierre
+            .checklist-item
+              .ci-icon.ci-done
+                span.material-symbols-outlined check
+              span.ci-text-done Habilidades requeridas
+
+
+  script.
+    function switchView(view) {
+      document.querySelectorAll('.view').forEach(function(v) { v.classList.remove('active'); });
+      document.querySelectorAll('.subnav-btn').forEach(function(b) { b.classList.remove('active'); });
+      document.getElementById('view-' + view).classList.add('active');
+      document.getElementById('btn-' + (view === 'publicadas' ? 'publicadas' : 'crear')).classList.add('active');
+      window.scrollTo({top:0, behavior:'smooth'});
+    }
+
+    // Modality selector
+    document.querySelectorAll('.modality-opt').forEach(function(opt) {
+      opt.addEventListener('click', function() {
+        document.querySelectorAll('.modality-opt').forEach(function(o) { o.classList.remove('selected'); });
+        this.classList.add('selected');
+      });
+    });
+
+    // Jornada toggle
+    document.querySelectorAll('.jornada-opt').forEach(function(opt) {
+      opt.addEventListener('click', function() {
+        this.classList.toggle('selected');
+      });
+    });
+
+    // Status tabs
+    document.querySelectorAll('.status-tab').forEach(function(tab) {
+      tab.addEventListener('click', function() {
+        document.querySelectorAll('.status-tab').forEach(function(t) { t.classList.remove('active'); });
+        this.classList.add('active');
+      });
+    });
+
+    // Tags input (skills example)
+    var skillInput = document.getElementById('skill-input');
+    var skillsWrap = document.getElementById('skills-wrap');
+    if(skillInput) {
+      skillInput.addEventListener('keydown', function(e) {
+        if((e.key === 'Enter' || e.key === ',') && this.value.trim()) {
+          e.preventDefault();
+          var tag = document.createElement('span');
+          tag.className = 'tag-pill';
+          tag.innerHTML = this.value.trim() + '<button class="tag-remove" onclick="this.parentElement.remove()">&times;</button>';
+          skillsWrap.insertBefore(tag, this);
+          this.value = '';
+        }
+      });
+    }
+
+    // Responsive layout
+    function applyR() {
+      var w = window.innerWidth;
+      var cl = document.querySelector('.create-layout');
+      if(cl) cl.style.gridTemplateColumns = w < 1024 ? '1fr' : '1fr 280px';
+    }
+    applyR();
+    window.addEventListener('resize', applyR);

@@ -1,0 +1,446 @@
+doctype html
+html(lang='es')
+  head
+    meta(charset='UTF-8')
+    meta(name='viewport', content='width=device-width, initial-scale=1.0')
+    title Panel de Administracion - Portal de Empleo UP
+    link(rel='stylesheet', href='/css/panel-common.css')
+    link(rel='stylesheet', href='/css/administrator/dashboard.css')
+    link(rel='preconnect', href='https://fonts.googleapis.com')
+    link(rel='preconnect', href='https://fonts.gstatic.com', crossorigin)
+    link(href='https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=DM+Sans:wght@400;500;600&display=swap', rel='stylesheet')
+    link(rel='stylesheet', href='https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200')
+    link(rel="icon", type="image/x-icon", href="/images/favicon.ico")
+  include ../components/admin-topbar.pug
+  +adminTopbar({
+    logoClass: 'dashboard-inline-1',
+    navWrapperClass: 'dashboard-inline-2',
+    notificationClass: 'dashboard-inline-5',
+    avatar: 'CP',
+    navItems: [
+      { class: 'active dashboard-inline-3', href: '#', onclick: 'showView("dashboard",this)', icon: 'dashboard', label: 'Reportes' },
+      { href: '/administrator/employers', icon: 'domain_verification', label: 'Validar empresas' },
+      { href: '/administrator/users', onclick: 'showView("usuarios",this)', icon: 'manage_accounts', label: 'Usuarios' }
+    ]
+  })
+
+  //- MAIN
+  main.main-content
+
+    // ============================================================
+    //- VIEW 1: DASHBOARD DE REPORTES
+    // ============================================================
+    #view-dashboard.view.active
+
+      .page-header
+        div
+          h1.page-title Reportes de Supervision del Sistema
+          .page-subtitle Metricas de empleo, tendencias y actividad del ecosistema universitario.
+
+      include ../components/metric-card.pug
+
+      //- KPI GRID (3 indicadores)
+      .kpi-grid.dashboard-inline-7()
+        +metricCard({ labelWithIcon: true, cardClass: 'kpi-blue', iconClass: 'kpi-icon-blue', icon: 'school', label: 'Estudiantes Totales', value: '12,450' })
+        +metricCard({ labelWithIcon: true, cardClass: 'kpi-purple', iconClass: 'kpi-icon-purple', icon: 'business_center', label: 'Empleadores Activos', value: '87' })
+        +metricCard({ labelWithIcon: true, cardClass: 'kpi-gold', iconClass: 'kpi-icon-gold', icon: 'work', label: 'Ofertas Activas', value: '842' })
+      //- KPI GRID
+      //- CHARTS ROW
+            .chart-label Mar
+            .chart-label Abr
+            .chart-label May
+            .chart-label Jun
+
+        //- Bar chart — Ofertas publicadas
+        .chart-card
+          .chart-header
+            .chart-title Ofertas Publicadas por Mes
+            .chart-legend
+              .legend-dot.dashboard-inline-11()
+              | Publicadas
+              div.dashboard-inline-12()
+              .legend-dot.dashboard-inline-13()
+              | Cerradas
+          .chart-area
+            svg.chart-svg(viewBox='0 0 500 160' preserveAspectRatio='none')
+              // Bars - publicadas
+              rect(x='20' y='90' width='44' height='70' rx='5' fill='#bfdbfe')
+              rect(x='100' y='55' width='44' height='105' rx='5' fill='#bfdbfe')
+              rect(x='180' y='70' width='44' height='90' rx='5' fill='#bfdbfe')
+              rect(x='260' y='20' width='44' height='140' rx='5' fill='#003876')
+              rect(x='340' y='48' width='44' height='112' rx='5' fill='#bfdbfe')
+              rect(x='420' y='80' width='44' height='80' rx='5' fill='#e0eeff')
+              // Values
+              text(x='42' y='82' font-family='Sora' font-size='9' font-weight='700' fill='#64748b' text-anchor='middle') 58
+              text(x='122' y='47' font-family='Sora' font-size='9' font-weight='700' fill='#64748b' text-anchor='middle') 95
+              text(x='202' y='62' font-family='Sora' font-size='9' font-weight='700' fill='#64748b' text-anchor='middle') 78
+              text(x='282' y='12' font-family='Sora' font-size='9' font-weight='800' fill='#003876' text-anchor='middle') 142
+              text(x='362' y='40' font-family='Sora' font-size='9' font-weight='700' fill='#64748b' text-anchor='middle') 110
+              text(x='442' y='72' font-family='Sora' font-size='9' font-weight='700' fill='#94a3b8' text-anchor='middle') 68
+          .chart-labels
+            .chart-label Ene
+            .chart-label Feb
+            .chart-label Mar
+            .chart-label Abr
+            .chart-label May
+            .chart-label Jun
+
+      //- Industry charts
+      .industry-charts
+        .chart-card.industry-chart-card
+          .chart-header
+            .chart-title Contrataciones por industria
+          .industry-chart-rows(aria-label='Contrataciones por industria')
+            .industry-chart-row
+              .industry-chart-meta
+                span.industry-chart-name Tecnologia e Informatica
+                strong.industry-chart-value 1,420
+              .industry-chart-track(role='meter' aria-label='Tecnologia e Informatica: 1,420 contrataciones' aria-valuemin='0' aria-valuemax='1420' aria-valuenow='1420')
+                .industry-chart-fill.industry-chart-fill-hiring(style='width:100%')
+            .industry-chart-row
+              .industry-chart-meta
+                span.industry-chart-name Finanzas y Banca
+                strong.industry-chart-value 890
+              .industry-chart-track(role='meter' aria-label='Finanzas y Banca: 890 contrataciones' aria-valuemin='0' aria-valuemax='1420' aria-valuenow='890')
+                .industry-chart-fill.industry-chart-fill-hiring(style='width:63%')
+            .industry-chart-row
+              .industry-chart-meta
+                span.industry-chart-name Educacion
+                strong.industry-chart-value 640
+              .industry-chart-track(role='meter' aria-label='Educacion: 640 contrataciones' aria-valuemin='0' aria-valuemax='1420' aria-valuenow='640')
+                .industry-chart-fill.industry-chart-fill-hiring(style='width:45%')
+            .industry-chart-row
+              .industry-chart-meta
+                span.industry-chart-name Salud y Ciencias
+                strong.industry-chart-value 510
+              .industry-chart-track(role='meter' aria-label='Salud y Ciencias: 510 contrataciones' aria-valuemin='0' aria-valuemax='1420' aria-valuenow='510')
+                .industry-chart-fill.industry-chart-fill-hiring(style='width:36%')
+            .industry-chart-row
+              .industry-chart-meta
+                span.industry-chart-name Logistica y Comercio
+                strong.industry-chart-value 380
+              .industry-chart-track(role='meter' aria-label='Logistica y Comercio: 380 contrataciones' aria-valuemin='0' aria-valuemax='1420' aria-valuenow='380')
+                .industry-chart-fill.industry-chart-fill-hiring(style='width:27%')
+
+        .chart-card.industry-chart-card
+          .chart-header
+            .chart-title Salario promedio por industria
+          .industry-chart-rows(aria-label='Salario promedio en dolares por industria')
+            .industry-chart-row
+              .industry-chart-meta
+                span.industry-chart-name Finanzas y Banca
+                strong.industry-chart-value $2,100 USD
+              .industry-chart-track(role='meter' aria-label='Finanzas y Banca: 2,100 dolares' aria-valuemin='0' aria-valuemax='2100' aria-valuenow='2100')
+                .industry-chart-fill.industry-chart-fill-salary(style='width:100%')
+            .industry-chart-row
+              .industry-chart-meta
+                span.industry-chart-name Tecnologia e Informatica
+                strong.industry-chart-value $1,800 USD
+              .industry-chart-track(role='meter' aria-label='Tecnologia e Informatica: 1,800 dolares' aria-valuemin='0' aria-valuemax='2100' aria-valuenow='1800')
+                .industry-chart-fill.industry-chart-fill-salary(style='width:86%')
+            .industry-chart-row
+              .industry-chart-meta
+                span.industry-chart-name Salud y Ciencias
+                strong.industry-chart-value $1,600 USD
+              .industry-chart-track(role='meter' aria-label='Salud y Ciencias: 1,600 dolares' aria-valuemin='0' aria-valuemax='2100' aria-valuenow='1600')
+                .industry-chart-fill.industry-chart-fill-salary(style='width:76%')
+            .industry-chart-row
+              .industry-chart-meta
+                span.industry-chart-name Logistica y Comercio
+                strong.industry-chart-value $1,100 USD
+              .industry-chart-track(role='meter' aria-label='Logistica y Comercio: 1,100 dolares' aria-valuemin='0' aria-valuemax='2100' aria-valuenow='1100')
+                .industry-chart-fill.industry-chart-fill-salary(style='width:52%')
+            .industry-chart-row
+              .industry-chart-meta
+                span.industry-chart-name Educacion
+                strong.industry-chart-value $900 USD
+              .industry-chart-track(role='meter' aria-label='Educacion: 900 dolares' aria-valuemin='0' aria-valuemax='2100' aria-valuenow='900')
+                .industry-chart-fill.industry-chart-fill-salary(style='width:43%')
+
+      //- TOP RANKINGS
+      .top-row
+        //- Top empleadores
+        .ranking-card
+          .rc-header
+            .rc-title Top Empleadores por Contrataciones
+            a.dashboard-inline-30(href='#' ) Ver todos
+          .rc-body
+            .rc-row
+              .rc-rank.top1 1
+              .rc-logo.dashboard-inline-31() BC
+              .rc-info
+                .rc-name BancoGeneral
+                .rc-meta Finanzas &middot; Ciudad de Panama
+              .rc-value 48 contrat.
+            .rc-row
+              .rc-rank.top2 2
+              .rc-logo.dashboard-inline-32() CA
+              .rc-info
+                .rc-name Copa Airlines
+                .rc-meta Aviacion &middot; Ciudad de Panama
+              .rc-value 35 contrat.
+            .rc-row
+              .rc-rank.top3 3
+              .rc-logo.dashboard-inline-33() RS
+              .rc-info
+                .rc-name Rootstack S.A.
+                .rc-meta Tecnologia &middot; Marbella
+              .rc-value 29 contrat.
+            .rc-row
+              .rc-rank 4
+              .rc-logo.dashboard-inline-34() TS
+              .rc-info
+                .rc-name Tech Solutions S.A.
+                .rc-meta Tecnologia &middot; Costa del Este
+              .rc-value 21 contrat.
+            .rc-row
+              .rc-rank 5
+              .rc-logo.dashboard-inline-35() CO
+              .rc-info
+                .rc-name Cable Onda S.A.
+                .rc-meta Telecomunicaciones &middot; Panama
+              .rc-value 18 contrat.
+
+        //- Top facultades
+        .ranking-card
+          .rc-header
+            .rc-title Facultades con Mayor Empleabilidad
+            a.dashboard-inline-36(href='#' ) Ver reporte
+          .rc-body
+            .rc-row
+              .rc-rank.top1 1
+              .rc-logo.dashboard-inline-37()
+                span.material-symbols-outlined.dashboard-inline-38() computer
+              .rc-info
+                .rc-name FIEC
+                .rc-meta Informatica, Electronica y Comunicacion
+              .rc-value 84%
+            .rc-row
+              .rc-rank.top2 2
+              .rc-logo.dashboard-inline-39()
+                span.material-symbols-outlined.dashboard-inline-40() account_balance
+              .rc-info
+                .rc-name FAECO
+                .rc-meta Economia y Administracion
+              .rc-value 76%
+            .rc-row
+              .rc-rank.top3 3
+              .rc-logo.dashboard-inline-41()
+                span.material-symbols-outlined.dashboard-inline-42() biotech
+              .rc-info
+                .rc-name FCI
+                .rc-meta Ciencias e Ingenieria
+              .rc-value 68%
+            .rc-row
+              .rc-rank 4
+              .rc-logo.dashboard-inline-43()
+                span.material-symbols-outlined.dashboard-inline-44() gavel
+              .rc-info
+                .rc-name FJCA
+                .rc-meta Derecho y Ciencias Politicas
+              .rc-value 61%
+            .rc-row
+              .rc-rank 5
+              .rc-logo.dashboard-inline-45()
+                span.material-symbols-outlined.dashboard-inline-46() local_hospital
+              .rc-info
+                .rc-name FM
+                .rc-meta Facultad de Medicina
+              .rc-value 58%
+
+    // ============================================================
+    //- VIEW 2: CONTROL DE USUARIOS
+    // ============================================================
+    #view-usuarios.view
+
+      .page-header
+        div
+          h1.page-title Control de Usuarios del Sistema
+          .page-subtitle Administra candidatos, empleadores y accesos del ecosistema UP.
+        .header-actions
+          button.btn-primary(onclick='openModal("nuevo-usuario")')
+            span.material-symbols-outlined person_add
+            | Nuevo Usuario
+          button.btn-secondary
+            span.material-symbols-outlined download
+            | Exportar
+          button.btn-secondary
+            span.material-symbols-outlined upload
+            | Importar CSV
+
+      //- KPIs usuarios
+      .kpi-grid.dashboard-inline-72()
+        +metricCard({ labelWithIcon: true, cardClass: 'kpi-blue', iconClass: 'kpi-icon-blue', icon: 'group', label: 'Total Usuarios', value: '12,623' })
+        +metricCard({ labelWithIcon: true, cardClass: 'kpi-purple', iconClass: 'dashboard-inline-73', icon: 'school', label: 'Candidatos UP', value: '12,450' })
+        +metricCard({ labelWithIcon: true, cardClass: 'kpi-gold', iconClass: 'kpi-icon-gold', icon: 'business', label: 'Empleadores', value: '161' })
+        +metricCard({ labelWithIcon: true, cardClass: 'kpi-red', iconClass: 'kpi-icon-red', icon: 'block', label: 'Suspendidos / Bloqueados', value: '12' })
+
+      //- Filter bar
+      .filter-bar
+        .filter-search
+          span.material-symbols-outlined search
+          input(type='text' placeholder='Buscar por nombre, correo o cedula...')
+        .fsel-wrap
+          span.material-symbols-outlined.fsel-icon manage_accounts
+          select.fsel
+            option Todos los roles
+            option Candidato
+            option Empleador
+            option Administrador
+          span.material-symbols-outlined.fchev expand_more
+        .fsel-wrap
+          span.material-symbols-outlined.fsel-icon corporate_fare
+          select.fsel
+            option Cualquier estado
+            option Activo
+            option Pendiente verificacion
+            option Suspendido
+            option Bloqueado
+          span.material-symbols-outlined.fchev expand_more
+        .fsel-wrap
+          span.material-symbols-outlined.fsel-icon sort
+          select.fsel
+            option Mas recientes
+            option Nombre A-Z
+            option Mayor actividad
+          span.material-symbols-outlined.fchev expand_more
+        button.btn-secondary.dashboard-inline-74()
+          span.material-symbols-outlined tune
+          | Filtros
+
+      .stabs
+        button.stab.active Todos
+          span.stab-count 12,623
+        button.stab
+          span.dashboard-inline-75()
+          | Activos
+          span.stab-count 12,418
+        button.stab
+          span.dashboard-inline-76()
+          | Pendientes
+          span.stab-count 193
+        button.stab
+          span.dashboard-inline-77()
+          | Bloqueados
+          span.stab-count 12
+
+      .table-card
+        .usr-table-head
+          .th Usuario
+          .th Rol
+          .th Registro
+          .th Ultima Actividad
+          .th Estado
+          .th Acciones
+
+        include ../components/admin-user-row.pug
+        +adminUserRow({ rowOnclick: 'openModal("detalle-usuario")', avatarClass: 'dashboard-inline-78', initials: 'AG', name: 'Ana Garcia Rodriguez', email: 'ana.garcia@up.ac.pa &middot; 8-XXX-XXXX', roleClass: 'urp-candidate', role: 'Candidata', registered: '12 Ago, 2024', registeredAgo: 'Hace 14 meses', activity: 'Hoy, 10:32 AM', activitySub: '3 postulaciones activas', statusClass: 'sb-active', status: 'Activa', actions: [{ primary: true, class: 'act-btn primary', onclick: 'event.stopPropagation();openModal("detalle-usuario")', label: 'Ver' }, { onclick: 'event.stopPropagation()', title: 'Enviar mensaje', icon: 'mail' }, { class: 'danger', onclick: 'event.stopPropagation()', title: 'Suspender', icon: 'block' }] })
+        +adminUserRow({ rowOnclick: 'openModal("detalle-usuario")', avatarClass: 'dashboard-inline-79', initials: 'MV', name: 'Mariana Velasquez Torres', email: 'm.velasquez@techsolutions.com.pa', roleClass: 'urp-employer', role: 'Empleadora', registered: '03 Mar, 2024', registeredAgo: 'Hace 7 meses', activity: 'Ayer, 15:48', activitySub: '12 vacantes publicadas', statusClass: 'sb-active', status: 'Activa', actions: [{ primary: true, class: 'act-btn primary', onclick: 'event.stopPropagation();openModal("detalle-usuario")', label: 'Ver' }, { onclick: 'event.stopPropagation()', title: 'Enviar mensaje', icon: 'mail' }, { class: 'danger', onclick: 'event.stopPropagation()', title: 'Suspender', icon: 'block' }] })
+        +adminUserRow({ rowOnclick: 'openModal("detalle-usuario")', avatarClass: 'dashboard-inline-80', initials: 'RC', name: 'Ricardo Castillo Noriega', email: 'r.castillo@techpanama.com', roleClass: 'urp-employer', role: 'Empleador', registered: '11 Oct, 2025', registeredAgo: 'Hace 2 dias', activity: 'Nunca', activitySub: 'Cuenta nueva', statusClass: 'sb-pending', status: 'Pendiente', actions: [{ primary: true, class: 'act-btn success', onclick: 'event.stopPropagation()', label: 'Aprobar' }, { primary: true, class: 'act-btn', onclick: 'event.stopPropagation();openModal("detalle-usuario")', label: 'Ver' }, { class: 'danger', onclick: 'event.stopPropagation()', title: 'Rechazar', icon: 'close' }] })
+        +adminUserRow({ rowOnclick: 'openModal("detalle-usuario")', avatarClass: 'dashboard-inline-81', initials: 'LR', name: 'Luis Reyes Montoya', email: 'l.reyes@up.ac.pa', roleClass: 'urp-candidate', role: 'Candidato', registered: '05 Jun, 2023', registeredAgo: 'Hace 16 meses', activity: 'Hace 30 dias', activitySubClass: 'dashboard-inline-82', activitySub: 'Bloqueado por reporte', statusClass: 'sb-blocked', status: 'Bloqueado', actions: [{ primary: true, class: 'act-btn', onclick: 'event.stopPropagation();openModal("detalle-usuario")', label: 'Ver' }, { primary: true, class: 'act-btn success', onclick: 'event.stopPropagation()', label: 'Desbloquear' }, { class: 'danger', onclick: 'event.stopPropagation()', title: 'Eliminar cuenta', icon: 'delete' }] })
+        +adminUserRow({ rowOnclick: 'openModal("detalle-usuario")', avatarClass: 'dashboard-inline-83', initials: 'CP', name: 'Carolina Perez Moreno', email: 'c.perez@up.ac.pa', roleClass: 'urp-admin', role: 'Administradora', registered: '01 Ene, 2023', registeredAgo: 'Hace 22 meses', activity: 'Hoy, 08:01 AM', activitySub: 'Sesion activa actual', statusClass: 'sb-active', status: 'Activa', actions: [{ primary: true, class: 'act-btn primary', onclick: 'event.stopPropagation();openModal("detalle-usuario")', label: 'Ver' }, { onclick: 'event.stopPropagation()', title: 'Editar permisos', icon: 'shield' }, { onclick: 'event.stopPropagation()', title: 'Enviar mensaje', icon: 'mail' }] })
+
+        include ../components/table-footer.pug
+        +tableFooter({
+          infoBefore: 'Mostrando 5 de 12,623 usuarios',
+          infoMiddle: '',
+          infoAfter: '',
+          pages: [
+            { icon: 'chevron_left', iconClass: 'dashboard-inline-84', disabled: true },
+            { label: '1', class: 'active' },
+            { label: '2' },
+            { label: '3' },
+            { label: '...', class: 'dashboard-inline-85' },
+            { label: '1,263' },
+            { icon: 'chevron_right', iconClass: 'dashboard-inline-86' }
+          ]
+        })
+
+  //- MODALS
+  //- Modal: Detalle de usuario
+  #modal-detalle-usuario.modal-overlay
+    .modal
+      .modal-header
+        .modal-title Perfil de Usuario &mdash; Ana Garcia Rodriguez
+        button.modal-close(onclick='closeModal("detalle-usuario")')
+          span.material-symbols-outlined close
+      .modal-body
+        .modal-label Nombre completo
+        .modal-value Ana Garcia Rodriguez
+        .modal-label Correo Institucional
+        .modal-value ana.garcia@up.ac.pa
+        .modal-label Rol en el sistema
+        select.modal-select
+          option(selected) Candidata
+          option Empleador
+          option Administrador
+        .modal-label Estado de la cuenta
+        select.modal-select
+          option(selected) Activa
+          option Suspendida
+          option Bloqueada
+        .modal-label Motivo de suspension / bloqueo
+          span.form-label-opt (si aplica)
+        textarea.modal-textarea(placeholder='Describe el motivo...')
+        .modal-label Notas del Administrador
+        textarea.modal-textarea(placeholder='Notas internas...')
+      .modal-footer
+        button.btn-secondary(onclick='closeModal("detalle-usuario")') Cancelar
+        button.btn-primary Guardar Cambios
+
+  //- Modal: Nuevo usuario
+  #modal-nuevo-usuario.modal-overlay
+    .modal
+      .modal-header
+        .modal-title Crear Nuevo Usuario
+        button.modal-close(onclick='closeModal("nuevo-usuario")')
+          span.material-symbols-outlined close
+      .modal-body
+        .modal-label Nombre completo
+        input.modal-input(type='text' placeholder='Nombre y apellidos')
+        .modal-label Correo electronico
+        input.modal-input(type='email' placeholder='usuario@up.ac.pa')
+        .modal-label Cedula de identidad
+        input.modal-input(type='text' placeholder='Ej. 8-000-0000')
+        .modal-label Rol en el sistema
+        select.modal-select
+          option Candidato
+          option Empleador
+          option Administrador
+        .modal-label Contrasena temporal
+        input.modal-input(type='password' placeholder='Minimo 8 caracteres')
+      .modal-footer
+        button.btn-secondary(onclick='closeModal("nuevo-usuario")') Cancelar
+        button.btn-primary Crear Usuario
+
+  script.
+    function showView(view, el) {
+      document.querySelectorAll('.view').forEach(function(v){ v.classList.remove('active'); });
+      document.getElementById('view-' + view).classList.add('active');
+      document.querySelectorAll('.topbar-nav a').forEach(function(a){ a.classList.remove('active'); });
+      if(el) el.classList.add('active');
+      window.scrollTo({top:0,behavior:'smooth'});
+    }
+    function openModal(id) {
+      var m = document.getElementById('modal-' + id);
+      if(m){ m.classList.add('open'); document.body.style.overflow='hidden'; }
+    }
+    function closeModal(id) {
+      var m = document.getElementById('modal-' + id);
+      if(m){ m.classList.remove('open'); document.body.style.overflow=''; }
+    }
+    // Close on overlay click
+    document.querySelectorAll('.modal-overlay').forEach(function(o){
+      o.addEventListener('click', function(e){
+        if(e.target === this){ this.classList.remove('open'); document.body.style.overflow=''; }
+      });
+    });
+    function applyR(){
+      var w = window.innerWidth;
+      var g5 = document.querySelector('#view-dashboard .kpi-grid');
+      if(g5) g5.style.gridTemplateColumns = w<768 ? 'repeat(2,minmax(0,1fr))' : 'repeat(3,minmax(0,1fr))';
+      var g4 = document.querySelectorAll('.kpi-grid:not(#view-dashboard .kpi-grid)');
+      g4.forEach(function(g){ g.style.gridTemplateColumns = w<768 ? 'repeat(2,1fr)' : 'repeat(4,1fr)'; });
+    }
+    applyR();
+    window.addEventListener('resize', applyR);

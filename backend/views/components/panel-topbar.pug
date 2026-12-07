@@ -1,0 +1,24 @@
+mixin panelTopbar(config)
+  header.topbar
+    .topbar-inner
+      a.topbar-brand(href='/')
+        img(class=config.logoClass src='/images/Logo-PortalEmpleoUP.png' alt='Portal de Empleo UP')
+        if config.brandSubtitle
+          div
+            .topbar-brand-sub= config.brandSubtitle
+      nav.topbar-nav
+        each item in config.navItems
+          a(class=item.active ? 'active' : '' href=item.href)= item.label
+      .topbar-right
+        if config.secondaryIcon
+          button.topbar-icon-btn(onclick=config.secondaryOnclick, title=config.secondaryTitle)
+            span.material-symbols-outlined(class=config.secondaryIconClass)= config.secondaryIcon
+        button.topbar-icon-btn(title='Notificaciones')
+          span.material-symbols-outlined(class=config.notificationIconClass) notifications
+          .notif-dot
+        .topbar-divider
+        .topbar-user
+          div(class=config.userInfoClass)
+            .topbar-user-name= config.userName
+            div(class=config.userRoleClass)= config.userRole
+          div(class=config.avatarClass)= config.avatar

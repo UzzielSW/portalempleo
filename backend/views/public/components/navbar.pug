@@ -1,0 +1,25 @@
+mixin publicNavbar(config)
+  - const options = config || {}
+  - const active = options.active || 'home'
+  - const showLogin = options.showLogin !== false
+  - const showRegister = Boolean(options.showRegister)
+  - const showAuthButtons = options.showAuthButtons !== false
+  nav.nav-portal
+    .nav-inner
+      a.nav-logo(href='/')
+        img.nav-logo-image(src='/images/Logo-PortalEmpleoUP.png' alt='Portal de Empleo UP')
+      .nav-links#primary-navigation
+        a.nav-link(class=active === 'home' ? 'nav-link-active' : '', href='/') INICIO
+        a.nav-link(class=active === 'requirements' ? 'nav-link-active' : '', href='/requirements') EMPRESAS
+        a.nav-link(class=active === 'contact' ? 'nav-link-active' : '', href='/contact') CONTACTO
+        if showAuthButtons
+          if showLogin || showRegister
+            span.nav-divider
+          if showLogin && showRegister
+            a.btn-nav-login.btn-nav-login-ghost(href='/login') Iniciar sesión
+          else if showLogin
+            a.btn-nav-login(href='/login') Iniciar sesión
+          if showRegister
+            a.btn-nav-register(href='/register') Registrarse
+      button.mobile-menu-btn(type='button' onclick='toggleMenu(this)' aria-label='Abrir menú' aria-expanded='false' aria-controls='primary-navigation')
+        span.material-symbols-outlined.mobile-menu-icon(aria-hidden='true') menu

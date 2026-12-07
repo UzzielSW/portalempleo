@@ -1,0 +1,25 @@
+mixin vacancyRow(config)
+  .vac-row
+    div
+      .vac-row-title= config.title
+      .vac-row-meta
+        span.material-symbols-outlined corporate_fare
+        != config.company
+    div
+      .vac-date= config.date
+      .vac-date-cierre= config.closing
+    div
+      .cand-pill(class=config.candidateClass)
+        span.material-symbols-outlined group
+        | #{config.candidates}
+      .mini-progress(class=config.progressClass)
+        .mp-bar-bg
+          .mp-bar(class=config.barClass)
+        .mp-label= config.progressLabel
+    span.status-badge(class=config.statusClass)
+      .status-dot
+      | #{config.statusLabel}
+    .row-actions
+      each action in config.actions
+        button.act-btn(class=action.class, title=action.title, onclick=action.onclick)
+          span.material-symbols-outlined= action.icon

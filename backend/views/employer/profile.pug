@@ -1,0 +1,164 @@
+doctype html
+html(lang='es')
+  head
+    meta(charset='UTF-8')
+    meta(name='viewport', content='width=device-width, initial-scale=1.0')
+    title Perfil Corporativo - Portal de Empleo UP
+    link(rel='preconnect', href='https://fonts.googleapis.com')
+    link(rel='preconnect', href='https://fonts.gstatic.com', crossorigin)
+    link(href='https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=DM+Sans:wght@400;500;600&display=swap', rel='stylesheet')
+    link(rel='stylesheet', href='https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200')
+    link(rel='stylesheet', href='/css/panel-common.css')
+    link(rel='stylesheet', href='/css/style.css')
+    link(rel='stylesheet', href='/css/employer/profile.css')
+    link(rel="icon", type="image/x-icon", href="/images/favicon.ico")
+  include ../components/consent-modal.pug
+  +consentModal({
+    icon: 'gavel',
+    rootClass: 'profile-inline-1',
+    dataListClass: 'profile-inline-2',
+    usageListClass: 'profile-inline-3',
+    emailClass: 'profile-inline-4',
+    acceptIconClass: 'profile-inline-5',
+    introBefore: 'Antes de acceder al Panel de Empleadores del Portal de Empleo UP, la Universidad de Panama requiere su consentimiento expreso para el tratamiento de los datos corporativos, de conformidad con la ',
+    dataItems: ['Datos de identificacion corporativa: razon social, RUC y correo empresarial autorizado.', 'Historial de vacantes publicadas y postulaciones recibidas en la plataforma.', 'Datos del responsable de reclutamiento: nombre, cargo y datos de contacto.', 'Actividad de gestion dentro del portal (busquedas, filtros, acciones sobre candidatos).'],
+    usageItems: ['Facilitar la conexion entre su empresa y candidatos egresados y estudiantes de la Universidad de Panama.', 'Mostrar sus vacantes activas a candidatos dentro del portal institucional.', 'Generar estadisticas anonimas de empleabilidad para reportes institucionales.', 'Enviar notificaciones sobre candidatos y procesos de seleccion activos.'],
+    rightsBefore: 'Su empresa puede ejercer los derechos de acceso, rectificacion, cancelacion y oposicion (ARCO) escribiendo a&nbsp;',
+    rightsAfter: '.',
+    highlight: 'Los datos corporativos son almacenados en servidores institucionales de la Universidad de Panama con cifrado y acceso restringido. Solo el personal autorizado tiene acceso a informacion sensible de su empresa.',
+    consentText: 'el tratamiento de los datos corporativos por la Universidad de Panama',
+    termsSuffix: ' para Empleadores'
+  })
+
+  include ../components/panel-topbar.pug
+  +panelTopbar({
+    logoClass: 'profile-inline-6',
+    navItems: [
+      { href: '/employer/profile', label: 'Perfil', active: true },
+      { href: '/employer/vacancies', label: 'Vacantes' },
+      { href: '/employer/candidates', label: 'Candidatos' }
+    ],
+    notificationIconClass: 'profile-inline-8',
+    userInfoClass: 'profile-inline-9',
+    userRoleClass: 'topbar-user-sub',
+    avatarClass: 'topbar-avatar',
+    userName: 'Admin Reclutamiento',
+    userRole: 'Tech Solutions S.A.',
+    avatar: 'TS'
+  })
+  //- MAIN
+  main.main-content
+
+    .page-grid
+
+      //- LEFT COLUMN
+      div.profile-inline-14()
+
+        //- HERO HEADER
+        .card
+          .hero-card
+            .company-logo TS
+            .hero-info
+              h1.company-name Tech Solutions S.A.
+              .company-meta-grid
+                .company-meta
+                  span.material-symbols-outlined badge
+                  span RUC: 155-4873-1-2019
+                .company-meta
+                  span.material-symbols-outlined location_on
+                  span Ciudad de Panama, Panama
+                .company-meta
+                  span.material-symbols-outlined category
+                  span Sector: Tecnologia e Informatica
+                a.company-meta(href='https://www.techsolutions.com.pa')
+                  span.material-symbols-outlined language
+                  span www.techsolutions.com.pa
+                .company-meta
+                  span.material-symbols-outlined mail
+                  span rrhh@techsolutions.com.pa
+                .company-meta
+                  span.material-symbols-outlined call
+                  span +507 300-0000
+              .hero-actions
+                button.btn-edit
+                  span.material-symbols-outlined edit
+                  | Editar Perfil
+                button.btn-outline
+                  span.material-symbols-outlined.profile-inline-18() share
+                  | Compartir Perfil
+
+        include ../components/card-header.pug
+
+        //- DESCRIPCION CORPORATIVA
+        .card.company-description-card
+          +cardHeader({ icon: 'apartment', title: 'Descripcion Corporativa', action: { icon: 'edit', label: 'Editar' } })
+          .card-body
+            .prose
+              p Somos lideres en el desarrollo de software empresarial y consultoria tecnologica con mas de 15 años en el mercado panameño. Nuestra mision es transformar negocios a traves de la digitalizacion eficiente y la implementacion de soluciones basadas en inteligencia artificial y computacion en la nube.
+              p Valoramos profundamente el talento joven y la curiosidad intelectual. Buscamos integrar a estudiantes y egresados en proyectos de alto impacto, brindandoles una linea de carrera solida y mentoria especializada.
+              p Nuestro entorno de trabajo es dinamico, inclusivo y orientado a resultados, donde la innovacion es parte de nuestro ADN cotidiano.
+
+      //- SIDEBAR
+      .sidebar
+
+        include ../components/info-row.pug
+
+        //- CONTACTO RECLUTAMIENTO
+        .card
+          +cardHeader({ icon: 'person', title: 'Contacto de Reclutamiento', action: { icon: 'edit' } })
+          .card-body
+            .contact-person
+              .contact-avatar MV
+              div
+                .contact-name Mariana Velasquez
+                .contact-role Gerente de Talent Acquisition
+            div.profile-inline-40()
+              +infoRow({ icon: 'mail', rowClass: 'profile-inline-41', iconContainerClass: 'info-icon', labelClass: 'info-label', valueClass: 'info-value', label: 'Correo', value: 'm.velasquez@techsolutions.com.pa' })
+              +infoRow({ icon: 'call', rowClass: 'profile-inline-42', iconContainerClass: 'info-icon', labelClass: 'info-label', valueClass: 'info-value', label: 'Telefono', value: '+507 6XXX-XXXX' })
+
+        //- MAPA
+        .card.profile-inline-43()
+          .map-card
+            iframe(
+              src='https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3940.4!2d-79.5356!3d8.9936!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8faca8f87c956e8b%3A0x5dbe8b62a36a2eb4!2sUniversidad%20de%20Panam%C3%A1!5e0!3m2!1ses!2spa!4v1700000000000!5m2!1ses!2spa'
+              allowfullscreen=''
+              loading='lazy'
+              title='Ubicacion empresa'
+            )
+            .map-label
+              span.material-symbols-outlined location_on
+              | Costa del Este, Panama
+
+  script.
+    // Consent modal
+    var consented = sessionStorage.getItem('up_employer_consent');
+    if(!consented) {
+      document.getElementById('consent-modal').style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+    }
+
+    function updateAccept() {
+      var c1 = document.getElementById('check-consent').checked;
+      var c2 = document.getElementById('check-terms').checked;
+      document.getElementById('btn-accept').disabled = !(c1 && c2);
+    }
+
+    function acceptConsent() {
+      sessionStorage.setItem('up_employer_consent','1');
+      var m = document.getElementById('consent-modal');
+      m.style.opacity = '0';
+      m.style.transition = 'opacity 0.3s';
+      setTimeout(function(){ m.style.display = 'none'; document.body.style.overflow = ''; }, 300);
+    }
+
+    function declineConsent() {
+      window.location.href = '/';
+    }
+
+    function applyR() {
+      var w = window.innerWidth;
+      var pg = document.querySelector('.page-grid');
+      if(pg) pg.style.gridTemplateColumns = w < 1024 ? '1fr' : '1fr 300px';
+    }
+    applyR();
+    window.addEventListener('resize', applyR);

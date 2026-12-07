@@ -1,0 +1,35 @@
+mixin candidateRow(config)
+  .cand-row(onclick=config.rowOnclick)
+    .cand-identity
+      .cand-avatar(class=config.avatarClass)
+        | #{config.initials}
+        if config.online
+          .online-dot
+      div
+        .cand-name= config.name
+        .cand-email= config.email
+    div
+      .match-score
+        .match-ring
+          svg(viewBox='0 0 36 36')
+            circle.match-ring-bg(cx='18' cy='18' r='15.9')
+            circle.match-ring-fill(class=config.ringClass cx='18' cy='18' r='15.9' stroke=config.stroke stroke-dasharray='100 100')
+          div(class=config.scoreClass)= config.score
+        .match-pct= config.score + '%'
+    div
+      .cand-career= config.career
+      .cand-faculty!= config.faculty
+    span.vac-pill(class=config.vacancyClass)= config.vacancy
+    div
+      span.sbadge(class=config.statusClass)
+        span.sdot
+        | #{config.statusLabel}
+    .row-actions
+      each action in config.actions
+        if action.primary
+          button.act-btn.primary(onclick=action.onclick)
+            span.material-symbols-outlined= action.icon
+            | #{action.label}
+        else
+          button.act-icon-btn(class=action.class, onclick=action.onclick, title=action.title)
+            span.material-symbols-outlined= action.icon

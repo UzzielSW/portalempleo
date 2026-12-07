@@ -1,0 +1,446 @@
+doctype html
+html(lang='es')
+  head
+    meta(charset='UTF-8')
+    meta(name='viewport', content='width=device-width, initial-scale=1.0')
+    title Validacion de Empresas - Panel Admin UP
+    link(rel='stylesheet', href='/css/panel-common.css')
+    link(rel='stylesheet', href='/css/administrator/employers.css')
+    link(rel='preconnect', href='https://fonts.googleapis.com')
+    link(rel='preconnect', href='https://fonts.gstatic.com', crossorigin)
+    link(href='https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=DM+Sans:wght@400;500;600&display=swap', rel='stylesheet')
+    link(rel='stylesheet', href='https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200')
+    link(rel='icon', type='image/x-icon', href='/images/favicon.ico')
+  include ../components/admin-topbar.pug
+  +adminTopbar({
+    logoClass: 'companies-inline-1',
+    navWrapperClass: 'companies-inline-2',
+    notificationClass: 'companies-inline-3',
+    avatar: 'CP',
+    navItems: [
+      { href: '/administrator/dashboard', icon: 'dashboard', label: 'Reportes' },
+      { class: 'active', href: '#', icon: 'domain_verification', label: 'Validar empresas' },
+      { href: '/administrator/users', icon: 'manage_accounts', label: 'Usuarios' }
+    ]
+  })
+
+  main.main-content
+    .page-header
+      div
+        h1.page-title Validacion de empresas
+        .page-subtitle Revisa las cuentas registradas. Al habilitarlas, las empresas podran utilizar las herramientas del portal.
+
+    include ../components/metric-card.pug
+    .company-kpi-grid
+      +metricCard({ cardClass: 'kpi-gold company-kpi-pending', iconClass: 'kpi-icon-gold', icon: 'pending_actions', label: 'Pendientes', value: '2' })
+      +metricCard({ cardClass: 'kpi-green company-kpi-approved', iconClass: 'kpi-icon-green', icon: 'verified_user', label: 'Habilitadas', value: '1' })
+      +metricCard({ cardClass: 'kpi-red company-kpi-rejected', iconClass: 'kpi-icon-red', icon: 'block', label: 'Rechazadas', value: '1' })
+      +metricCard({ cardClass: 'kpi-blue company-kpi-total', iconClass: 'kpi-icon-blue', icon: 'business', label: 'Registros', value: '4' })
+
+    -
+      const companyAccounts = [
+        {
+          id: 'techpanama',
+          selected: true,
+          initials: 'TP',
+          avatarClass: 'company-avatar-blue',
+          name: 'TechPanama Corp',
+          sector: 'Tecnologia e Informatica',
+          status: 'pending',
+          statusClass: 'status-pending',
+          statusLabel: 'Pendiente',
+          ruc: '155-4873-1-2025',
+          contact: 'Ricardo Castillo Noriega',
+          email: 'r.castillo@techpanama.com',
+          phone: '+507 6000-1234',
+          website: 'https://techpanama.com',
+          description: 'Empresa panamena dedicada al desarrollo de soluciones de software y servicios de tecnologia.',
+          registered: '05 Nov, 2025',
+          reviewNote: ''
+        },
+        {
+          id: 'global-logistics',
+          initials: 'GL',
+          avatarClass: 'company-avatar-gold',
+          name: 'Global Logistics Corp',
+          sector: 'Logistica y Transporte',
+          status: 'pending',
+          statusClass: 'status-pending',
+          statusLabel: 'Pendiente',
+          ruc: '4-123-9876 DV 12',
+          contact: 'Jose Montoya Castro',
+          email: 'j.montoya@globallogistics.com',
+          phone: '+507 300-4550',
+          website: 'https://globallogistics.com',
+          description: 'Organizacion de logistica y cadena de suministro con operaciones en Panama y Centroamerica.',
+          registered: '04 Nov, 2025',
+          reviewNote: ''
+        },
+        {
+          id: 'tech-solutions',
+          initials: 'TS',
+          avatarClass: 'company-avatar-purple',
+          name: 'Tech Solutions S.A.',
+          sector: 'Servicios profesionales',
+          status: 'approved',
+          statusClass: 'status-approved',
+          statusLabel: 'Habilitada',
+          ruc: '155-4873-1-2019',
+          contact: 'Mariana Velasquez Torres',
+          email: 'm.velasquez@techsolutions.com.pa',
+          phone: '+507 6200-1100',
+          website: 'https://techsolutions.com.pa',
+          description: 'Empresa de consultoria tecnologica y desarrollo de plataformas digitales.',
+          registered: '03 Nov, 2025',
+          reviewNote: ''
+        },
+        {
+          id: 'soluciones-medicas',
+          initials: 'SM',
+          avatarClass: 'company-avatar-red',
+          name: 'Soluciones Medicas del Pacifico',
+          sector: 'Salud y Ciencias',
+          status: 'rejected',
+          statusClass: 'status-rejected',
+          statusLabel: 'Rechazada',
+          ruc: '8-901-2345 DV 16',
+          contact: 'Ana Martinez Gomez',
+          email: 'a.martinez@solucionesmedicas.pa',
+          phone: '+507 6123-7788',
+          website: 'https://solucionesmedicas.pa',
+          description: 'Proveedor de servicios y equipos para centros de atencion de salud.',
+          registered: '02 Nov, 2025',
+          reviewNote: 'El RUC no coincide con los datos registrados.'
+        }
+      ];
+
+    .company-workspace
+      section.company-list-panel(aria-labelledby='company-list-title')
+        .company-list-heading
+          div
+            h2#company-list-title Cuentas registradas
+            p Revisa los datos antes de habilitar una cuenta.
+          span#company-results-count.company-results-count 4 registros
+
+        label.company-search
+          span.material-symbols-outlined search
+          input#company-search(type='search' aria-label='Buscar empresa, RUC o contacto' placeholder='Buscar empresa, RUC o contacto...' oninput='filterCompanies()')
+
+        .company-filter-tabs(role='group' aria-label='Filtrar cuentas por estado')
+          button.company-filter-tab.active(type='button' aria-pressed='true' data-status-filter='all' onclick='setCompanyFilter("all", this)')
+            | Todas
+            span(data-filter-count='all') 4
+          button.company-filter-tab(type='button' aria-pressed='false' data-status-filter='pending' onclick='setCompanyFilter("pending", this)')
+            | Pendientes
+            span(data-filter-count='pending') 2
+          button.company-filter-tab(type='button' aria-pressed='false' data-status-filter='approved' onclick='setCompanyFilter("approved", this)')
+            | Habilitadas
+            span(data-filter-count='approved') 1
+          button.company-filter-tab(type='button' aria-pressed='false' data-status-filter='rejected' onclick='setCompanyFilter("rejected", this)')
+            | Rechazadas
+            span(data-filter-count='rejected') 1
+
+        #company-account-list.company-account-list
+          each company in companyAccounts
+            button.company-account-card(
+              type='button'
+              class={ selected: company.selected }
+              data-company-id=company.id
+              data-status=company.status
+              data-status-label=company.statusLabel
+              data-initials=company.initials
+              data-avatar-class=company.avatarClass
+              data-name=company.name
+              data-sector=company.sector
+              data-ruc=company.ruc
+              data-contact=company.contact
+              data-email=company.email
+              data-phone=company.phone
+              data-website=company.website
+              data-description=company.description
+              data-registered=company.registered
+              data-review-note=company.reviewNote
+              onclick='selectCompany(this)'
+            )
+              span.company-avatar(class=company.avatarClass)= company.initials
+              span.company-card-copy
+                span.company-card-name= company.name
+                span.company-card-email= company.email
+              span.company-status(class=company.statusClass)= company.statusLabel
+              span.material-symbols-outlined.company-card-arrow chevron_right
+
+        #company-list-empty.company-empty-state(hidden)
+          span.material-symbols-outlined search_off
+          p No hay cuentas que coincidan con el filtro.
+
+      section.company-detail-panel(aria-label='Detalle de cuenta empresarial')
+        #company-detail-empty.company-detail-empty(hidden)
+          span.material-symbols-outlined domain_verification
+          h2 No hay cuentas para revisar
+          p Cambia el filtro o la busqueda para continuar.
+
+        #company-detail-content
+          .company-detail-header
+            span#detail-avatar.company-avatar.company-avatar-large.company-avatar-blue TP
+            div.company-detail-heading
+              h2#detail-name TechPanama Corp
+              p#detail-sector Tecnologia e Informatica
+            span#detail-status.company-status.status-pending Pendiente
+
+          .company-access-banner.company-access-banner-pending#access-banner
+            span#access-icon.material-symbols-outlined lock_clock
+            div
+              strong#access-title Cuenta pendiente de validacion
+              p#access-copy Habilitarla permitira publicar vacantes, gestionar postulaciones y administrar el perfil de empresa.
+
+          .company-section
+            h3 Datos de registro
+            .company-info-grid
+              .company-info-item
+                span.company-info-label R.U.C.
+                strong#detail-ruc.company-info-value 155-4873-1-2025
+              .company-info-item
+                span.company-info-label Representante o contacto
+                strong#detail-contact.company-info-value Ricardo Castillo Noriega
+              .company-info-item
+                span.company-info-label Correo de la cuenta
+                strong#detail-email.company-info-value r.castillo@techpanama.com
+              .company-info-item
+                span.company-info-label Telefono
+                strong#detail-phone.company-info-value +507 6000-1234
+              .company-info-item
+                span.company-info-label Sitio web
+                strong#detail-website.company-info-value https://techpanama.com
+              .company-info-item
+                span.company-info-label Fecha de registro
+                strong#detail-registered.company-info-value 05 Nov, 2025
+
+          .company-description
+            h3 Descripcion de la empresa
+            p#detail-description Empresa panamena dedicada al desarrollo de soluciones de software y servicios de tecnologia.
+
+          #review-actions.company-review-actions
+            .company-review-note
+              label(for='review-note') Observacion
+              textarea#review-note(rows='3' placeholder='Agrega el motivo si vas a rechazar el registro.')
+              p#review-note-error.company-input-error(hidden) Escribe el motivo del rechazo antes de continuar.
+            .company-action-buttons
+              button.company-action-button.company-action-reject(type='button' onclick='openDecision("reject")')
+                span.material-symbols-outlined block
+                | Rechazar registro
+              button.company-action-button.company-action-approve(type='button' onclick='openDecision("approve")')
+                span.material-symbols-outlined verified_user
+                | Habilitar cuenta
+
+          #reviewed-state.company-reviewed-state(hidden)
+            span#reviewed-icon.material-symbols-outlined check_circle
+            div
+              strong#reviewed-title Cuenta habilitada
+              p#reviewed-copy La empresa puede utilizar las herramientas del portal.
+
+  #decision-modal.company-modal(aria-hidden='true')
+    .company-modal-card(role='dialog' aria-modal='true' aria-labelledby='decision-title')
+      .company-modal-header
+        span#decision-icon.material-symbols-outlined verified_user
+        button.company-modal-close(type='button' aria-label='Cerrar' onclick='closeDecision()')
+          span.material-symbols-outlined close
+      .company-modal-body
+        h2#decision-title Confirmar habilitacion
+        p#decision-copy
+      .company-modal-actions
+        button.company-modal-cancel(type='button' onclick='closeDecision()') Cancelar
+        button#decision-confirm.company-modal-confirm(type='button' onclick='confirmDecision()') Confirmar
+
+  script.
+    var companyCards = Array.from(document.querySelectorAll('.company-account-card'));
+    var selectedCompany = null;
+    var activeCompanyFilter = 'all';
+    var pendingDecision = null;
+
+    function updateCompanyCounts() {
+      var counts = { all: companyCards.length, pending: 0, approved: 0, rejected: 0 };
+      companyCards.forEach(function(card) {
+        counts[card.dataset.status] += 1;
+      });
+
+      document.querySelectorAll('[data-filter-count]').forEach(function(counter) {
+        counter.textContent = counts[counter.dataset.filterCount] || 0;
+      });
+
+      document.querySelector('.company-kpi-pending .kpi-value').textContent = counts.pending;
+      document.querySelector('.company-kpi-approved .kpi-value').textContent = counts.approved;
+      document.querySelector('.company-kpi-rejected .kpi-value').textContent = counts.rejected;
+      document.querySelector('.company-kpi-total .kpi-value').textContent = counts.all;
+    }
+
+    function setCompanyFilter(status, button) {
+      activeCompanyFilter = status;
+      document.querySelectorAll('.company-filter-tab').forEach(function(tab) {
+        var isActive = tab === button;
+        tab.classList.toggle('active', isActive);
+        tab.setAttribute('aria-pressed', String(isActive));
+      });
+      filterCompanies();
+    }
+
+    function filterCompanies() {
+      var query = document.getElementById('company-search').value.trim().toLowerCase();
+      var visibleCards = [];
+
+      companyCards.forEach(function(card) {
+        var searchText = [
+          card.dataset.name,
+          card.dataset.ruc,
+          card.dataset.contact,
+          card.dataset.email
+        ].join(' ').toLowerCase();
+        var matchesStatus = activeCompanyFilter === 'all' || card.dataset.status === activeCompanyFilter;
+        var matchesSearch = !query || searchText.includes(query);
+        card.hidden = !(matchesStatus && matchesSearch);
+        if (!card.hidden) visibleCards.push(card);
+      });
+
+      document.getElementById('company-list-empty').hidden = visibleCards.length > 0;
+      document.getElementById('company-results-count').textContent =
+        visibleCards.length + (visibleCards.length === 1 ? ' registro' : ' registros');
+
+      if (!selectedCompany || selectedCompany.hidden) {
+        if (visibleCards.length) {
+          selectCompany(visibleCards[0]);
+        } else {
+          selectedCompany = null;
+          document.getElementById('company-detail-content').hidden = true;
+          document.getElementById('company-detail-empty').hidden = false;
+        }
+      }
+    }
+
+    function selectCompany(card) {
+      if (!card || card.hidden) return;
+      selectedCompany = card;
+      companyCards.forEach(function(item) {
+        item.classList.toggle('selected', item === card);
+      });
+
+      document.getElementById('company-detail-content').hidden = false;
+      document.getElementById('company-detail-empty').hidden = true;
+      document.getElementById('detail-avatar').textContent = card.dataset.initials;
+      document.getElementById('detail-avatar').className =
+        'company-avatar company-avatar-large ' + card.dataset.avatarClass;
+      document.getElementById('detail-name').textContent = card.dataset.name;
+      document.getElementById('detail-sector').textContent =
+        card.dataset.sector + ' · Registrada ' + card.dataset.registered;
+      document.getElementById('detail-ruc').textContent = card.dataset.ruc;
+      document.getElementById('detail-contact').textContent = card.dataset.contact;
+      document.getElementById('detail-email').textContent = card.dataset.email;
+      document.getElementById('detail-phone').textContent = card.dataset.phone;
+      document.getElementById('detail-website').textContent = card.dataset.website;
+      document.getElementById('detail-registered').textContent = card.dataset.registered;
+      document.getElementById('detail-description').textContent = card.dataset.description;
+
+      var status = card.dataset.status;
+      var statusLabel = card.dataset.statusLabel;
+      var detailStatus = document.getElementById('detail-status');
+      detailStatus.className = 'company-status status-' + status;
+      detailStatus.textContent = statusLabel;
+      document.getElementById('access-banner').className = 'company-access-banner company-access-banner-' + status;
+
+      var accessCopy = {
+        pending: {
+          icon: 'lock_clock',
+          title: 'Cuenta pendiente de validacion',
+          copy: 'Habilitarla permitira publicar vacantes, gestionar postulaciones y administrar el perfil de empresa.'
+        },
+        approved: {
+          icon: 'lock_open',
+          title: 'Cuenta habilitada',
+          copy: 'La empresa puede publicar vacantes, gestionar postulaciones y administrar el perfil.'
+        },
+        rejected: {
+          icon: 'block',
+          title: 'Cuenta no habilitada',
+          copy: 'Este registro fue rechazado y no tiene acceso a las herramientas para empresas.'
+        }
+      };
+      document.getElementById('access-icon').textContent = accessCopy[status].icon;
+      document.getElementById('access-title').textContent = accessCopy[status].title;
+      document.getElementById('access-copy').textContent = accessCopy[status].copy;
+
+      var isPending = status === 'pending';
+      document.getElementById('review-actions').hidden = !isPending;
+      document.getElementById('reviewed-state').hidden = isPending;
+      document.getElementById('review-note').value = '';
+      document.getElementById('review-note-error').hidden = true;
+
+      if (!isPending) {
+        var isApproved = status === 'approved';
+        document.getElementById('reviewed-icon').textContent = isApproved ? 'check_circle' : 'cancel';
+        document.getElementById('reviewed-title').textContent =
+          isApproved ? 'Cuenta habilitada' : 'Registro rechazado';
+        document.getElementById('reviewed-copy').textContent = isApproved
+          ? 'La empresa puede utilizar las herramientas del portal.'
+          : (card.dataset.reviewNote || 'La cuenta no puede acceder a las herramientas para empresas.');
+      }
+    }
+
+    function openDecision(action) {
+      if (!selectedCompany || selectedCompany.dataset.status !== 'pending') return;
+      if (action === 'reject' && !document.getElementById('review-note').value.trim()) {
+        document.getElementById('review-note-error').hidden = false;
+        document.getElementById('review-note').focus();
+        return;
+      }
+
+      pendingDecision = action;
+      var isApproval = action === 'approve';
+      document.getElementById('decision-icon').textContent = isApproval ? 'verified_user' : 'block';
+      document.getElementById('decision-title').textContent =
+        isApproval ? 'Habilitar cuenta' : 'Rechazar registro';
+      document.getElementById('decision-copy').textContent = isApproval
+        ? 'Se habilitara la cuenta de ' + selectedCompany.dataset.name + '. La empresa podra utilizar las funciones disponibles en el portal.'
+        : 'Se rechazara el registro de ' + selectedCompany.dataset.name + ' y se bloqueara el acceso a las funciones para empresas.';
+      document.getElementById('decision-confirm').textContent =
+        isApproval ? 'Habilitar cuenta' : 'Rechazar registro';
+      document.getElementById('decision-modal').classList.add('is-open');
+      document.getElementById('decision-modal').setAttribute('aria-hidden', 'false');
+      document.getElementById('decision-confirm').focus();
+    }
+
+    function closeDecision() {
+      document.getElementById('decision-modal').classList.remove('is-open');
+      document.getElementById('decision-modal').setAttribute('aria-hidden', 'true');
+      pendingDecision = null;
+    }
+
+    function confirmDecision() {
+      if (!selectedCompany || !pendingDecision || selectedCompany.dataset.status !== 'pending') return;
+      var approved = pendingDecision === 'approve';
+      var newStatus = approved ? 'approved' : 'rejected';
+      var newLabel = approved ? 'Habilitada' : 'Rechazada';
+      selectedCompany.dataset.status = newStatus;
+      selectedCompany.dataset.statusLabel = newLabel;
+      if (!approved) {
+        selectedCompany.dataset.reviewNote = document.getElementById('review-note').value.trim();
+      }
+
+      var cardStatus = selectedCompany.querySelector('.company-status');
+      cardStatus.className = 'company-status status-' + newStatus;
+      cardStatus.textContent = newLabel;
+      closeDecision();
+      updateCompanyCounts();
+      filterCompanies();
+      if (selectedCompany && !selectedCompany.hidden) selectCompany(selectedCompany);
+    }
+
+    document.getElementById('decision-modal').addEventListener('click', function(event) {
+      if (event.target === this) closeDecision();
+    });
+
+    document.addEventListener('keydown', function(event) {
+      if (event.key === 'Escape') closeDecision();
+    });
+
+    updateCompanyCounts();
+    filterCompanies();
+    var initialCompany = document.querySelector('.company-account-card.selected');
+    if (initialCompany) selectCompany(initialCompany);

@@ -1,0 +1,332 @@
+include ./components/head
+include ./components/navbar
+include ./components/footer-strip
+include ./components/menu-script
+
+doctype html
+html(lang='es')
+  head
+    +publicHead('Portal de Empleo UP | Universidad de Panamá')
+    link(rel='stylesheet', href='/css/public-landing.css')
+    link(rel='stylesheet', href='/css/public-landing-inline.css')
+
+  +publicNavbar({ active: 'home', showLogin: true, showRegister: true })
+
+  a.skip-link(href='#main-content') Ir al contenido principal
+
+  //- ============================================================
+  //- HERO
+  //- ============================================================
+  main#main-content.hero-new(aria-labelledby='hero-title')
+    //- Slides de fondo por industria
+    .hero-slide.landing-inline-1
+    .hero-slide.landing-inline-2
+    .hero-slide.landing-inline-3
+    .hero-slide.landing-inline-4
+    .hero-overlay
+    .hero-overlay-bottom
+    .hero-new-content
+      .hero-new-badge
+        | ENCUENTRA TU PRÓXIMA OPORTUNIDAD
+      h1#hero-title.hero-new-title
+        | Impulsa tu Futuro
+        span.hero-new-title-accent Profesional
+      p.hero-new-desc
+        | Conectamos a estudiantes y egresados de la Universidad de Panam&aacute; con las mejores empresas del pa&iacute;s para impulsar su futuro profesional.
+      .hero-industries
+        a.hero-industry-pill(href='/candidate/vacancies?area=medicina')
+          span.material-symbols-outlined(aria-hidden='true') medical_services
+          | Medicina
+        a.hero-industry-pill(href='/candidate/vacancies?area=tecnologia')
+          span.material-symbols-outlined(aria-hidden='true') computer
+          | Tecnolog&iacute;a
+        a.hero-industry-pill(href='/candidate/vacancies?area=industrial')
+          span.material-symbols-outlined(aria-hidden='true') factory
+          | Industrial
+        a.hero-industry-pill(href='/candidate/vacancies?area=finanzas')
+          span.material-symbols-outlined(aria-hidden='true') account_balance
+          | Finanzas
+        a.hero-industry-pill(href='/candidate/vacancies?area=ingenieria')
+          span.material-symbols-outlined(aria-hidden='true') engineering
+          | Ingenier&iacute;a
+        a.hero-industry-pill(href='/candidate/vacancies?area=ciencias')
+          span.material-symbols-outlined(aria-hidden='true') science
+          | Ciencias
+    .hero-stats-bar
+      .hero-stats-inner
+        .hero-stat-item
+          .hero-stat-num +15,000
+          .hero-stat-txt Estudiantes Activos
+        .hero-stat-bar-divider
+        .hero-stat-item
+          .hero-stat-num 1,200
+          .hero-stat-txt Empresas Aliadas
+        .hero-stat-bar-divider
+        .hero-stat-item
+          .hero-stat-num +3,500
+          .hero-stat-txt Vacantes Mensuales
+        .hero-stat-bar-divider
+        .hero-stat-item
+          .hero-stat-num 92%
+          .hero-stat-txt &Eacute;xito de Empleabilidad
+
+  //- ============================================================
+  //- TICKER EMPRESAS
+  //- ============================================================
+  section.ticker-section(aria-label='Empresas con convenio')
+    p.ticker-label Empresas con Convenio de Cooperaci&oacute;n
+    .ticker-wrap
+      .ticker-track
+        //- Set 1
+        span.landing-inline-5()
+          span.material-symbols-outlined.landing-inline-6() apartment
+          | Cable &amp; Wireless
+        span.landing-inline-5()
+          span.material-symbols-outlined.landing-inline-6() local_hospital
+          | Hospital Nacional
+        span.landing-inline-5()
+          span.material-symbols-outlined.landing-inline-6() account_balance
+          | Banco General
+        span.landing-inline-5()
+          span.material-symbols-outlined.landing-inline-6() factory
+          | Cemex Panama
+        span.landing-inline-5()
+          span.material-symbols-outlined.landing-inline-6() computer
+          | Indra Sistemas
+        span.landing-inline-5()
+          span.material-symbols-outlined.landing-inline-6() local_shipping
+          | Copa Airlines
+        span.landing-inline-5()
+          span.material-symbols-outlined.landing-inline-6() home_work
+          | Ministerio de Salud
+        span.landing-inline-5()
+          span.material-symbols-outlined.landing-inline-6() science
+          | AES Panama
+        //- Set 2 (duplicado para loop)
+        span.landing-inline-5()
+          span.material-symbols-outlined.landing-inline-6() apartment
+          | Cable &amp; Wireless
+        span.landing-inline-5()
+          span.material-symbols-outlined.landing-inline-6() local_hospital
+          | Hospital Nacional
+        span.landing-inline-5()
+          span.material-symbols-outlined.landing-inline-6() account_balance
+          | Banco General
+        span.landing-inline-5()
+          span.material-symbols-outlined.landing-inline-6() factory
+          | Cemex Panama
+        span.landing-inline-5()
+          span.material-symbols-outlined.landing-inline-6() computer
+          | Indra Sistemas
+        span.landing-inline-5()
+          span.material-symbols-outlined.landing-inline-6() local_shipping
+          | Copa Airlines
+        span.landing-inline-5()
+          span.material-symbols-outlined.landing-inline-6() home_work
+          | Ministerio de Salud
+        span.landing-inline-5()
+          span.material-symbols-outlined.landing-inline-6() science
+          | AES Panama
+
+  //- ============================================================
+  //- PASOS PARA CANDIDATOS
+  //- ============================================================
+  section.steps-section
+    .hs-container.landing-inline-7
+      span.section-label Para candidatos
+      h2.section-title Tu camino al &eacute;xito profesional
+      p.section-desc
+        | Sigue estos 3 simples pasos para encontrar tu pr&oacute;xima gran oportunidad laboral como parte de la comunidad UP.
+      div( class='jobs-grid landing-inline-8')
+        .step-card
+          .step-number-wrap 1
+          h3.step-title Crea tu Perfil
+          p.step-desc Ingresa con tus credenciales institucionales, sube tu CV y completa tu trayectoria acad&eacute;mica para destacar ante los reclutadores.
+        .step-card
+          .step-number-wrap 2
+          h3.step-title Explora Vacantes
+          p.step-desc Filtra ofertas por facultad, modalidad, tipo de contrato y empresa.
+        .step-card
+          .step-number-wrap 3
+          h3.step-title Obt&eacute;n el Empleo
+          p.step-desc Postula con un clic, haz seguimiento a tus postulaciones y prep&aacute;rate para entrevistas con empresas de primer nivel.
+
+  //- ============================================================
+  //- COMO FUNCIONA (PARA EMPLEADORES)
+  //- ============================================================
+  section.how-section
+    .hs-container.landing-inline-7
+      div( class='how-grid landing-inline-9')
+        div.landing-inline-10()
+          span.section-label.landing-inline-11() Para Empleadores
+          h2.section-title.landing-inline-12() Encuentra el talento que tu empresa necesita
+          p.section-desc.landing-inline-13()
+            | Accede al banco de talento m&aacute;s calificado de Panam&aacute;. Publica tus ofertas de forma gratuita y conecta con egresados listos para trabajar.
+          div.landing-inline-14()
+            .how-feature
+              .how-icon
+                span.material-symbols-outlined.landing-inline-15() verified
+              div
+                h4.how-feature-title Talento Certificado
+                p.how-feature-desc Candidatos formados bajo est&aacute;ndares acad&eacute;micos de primer nivel con avales de la Universidad de Panam&aacute;.
+            .how-feature
+              .how-icon
+                span.material-symbols-outlined.landing-inline-15() bolt
+              div
+                h4.how-feature-title Publicaci&oacute;n R&aacute;pida
+                p.how-feature-desc Publica una vacante y empieza a recibir postulaciones de inmediato.
+            .how-feature
+              .how-icon
+                span.material-symbols-outlined.landing-inline-15() handshake
+              div
+                h4.how-feature-title Convenio Institucional
+                p.how-feature-desc Formaliza el convenio con la UP y accede a beneficios exclusivos como ferias de empleo y preselecci&oacute;n de candidatos.
+          a.landing-inline-16(href='/requirements' )
+            | Registrar mi empresa
+            span.material-symbols-outlined.landing-inline-17() arrow_forward
+
+        div.landing-inline-10()
+          .how-image-card
+            img(
+              src='https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=800&q=80'
+              alt='Equipo de trabajo'
+              width='800'
+              height='420'
+              loading='lazy'
+            )
+            div.landing-inline-19()
+              div.landing-inline-20()
+                div.landing-inline-21()
+                  div.landing-inline-22() +1,200
+                  div.landing-inline-23() Empresas Aliadas
+                div.landing-inline-24()
+                div.landing-inline-21()
+                  div.landing-inline-22() +3,500
+                  div.landing-inline-23() Vacantes al Mes
+                div.landing-inline-24()
+                div.landing-inline-21()
+                  div.landing-inline-22() 92%
+                  div.landing-inline-23() &Eacute;xito Empleabilidad
+
+  //- ============================================================
+  //- TESTIMONIOS
+  //- ============================================================
+  section.testimonials-section
+    .hs-container.landing-inline-7
+      span.section-label Historias de &Eacute;xito
+      h2.section-title Lo que dicen nuestros usuarios
+      p.section-desc Estudiantes y empresas que ya son parte de la comunidad Portal de Empleo UP comparten su experiencia.
+      div( class='testimonials-grid landing-inline-25')
+
+        .testimonial-card
+          .testimonial-quote &ldquo;
+          p.testimonial-text
+            | Gracias al Portal de Empleo UP consegu&iacute; mi primer empleo como ingeniera civil a los dos meses de graduarme. El proceso fue r&aacute;pido y la empresa era exactamente lo que buscaba.
+          .testimonial-author
+            .testimonial-avatar-icon
+              span.material-symbols-outlined.landing-inline-26(aria-hidden='true' ) person
+            div
+              .testimonial-name Mar&iacute;a Gonz&aacute;lez
+              .testimonial-role Egresada &mdash; Ing. Civil, Facultad de Ingenier&iacute;a
+            .stars &#9733;&#9733;&#9733;&#9733;&#9733;
+
+        .testimonial-card
+          .testimonial-quote &ldquo;
+          p.testimonial-text
+            | Como empresa, publicar vacantes en el Portal de Empleo UP nos permiti&oacute; encontrar candidatos de alta calidad muy r&aacute;pidamente. El convenio con la UP ha sido una excelente inversi&oacute;n.
+          .testimonial-author
+            .testimonial-avatar-icon.landing-inline-27
+              span.material-symbols-outlined.landing-inline-26(aria-hidden='true' ) apartment
+            div
+              .testimonial-name Carlos Mej&iacute;a
+              .testimonial-role RRHH &mdash; Indra Sistemas Panam&aacute;
+            .stars &#9733;&#9733;&#9733;&#9733;&#9733;
+
+        .testimonial-card
+          .testimonial-quote &ldquo;
+          p.testimonial-text
+            | La pasan&iacute;a que encontr&eacute; aqu&iacute; se convirti&oacute; en un trabajo de tiempo completo. La plataforma es intuitiva y el equipo de vinculaci&oacute;n siempre estuvo disponible para apoyarme.
+          .testimonial-author
+            .testimonial-avatar-icon.landing-inline-28
+              span.material-symbols-outlined.landing-inline-26(aria-hidden='true' ) person
+            div
+              .testimonial-name Luis Herrera
+              .testimonial-role Egresado &mdash; Lic. Inform&aacute;tica, Facultad de Inform&aacute;tica
+            .stars &#9733;&#9733;&#9733;&#9733;&#9733;
+
+  //- ============================================================
+  //- FERIAS DE EMPLEO Y EVENTOS
+  //- ============================================================
+  section.events-section
+    .hs-container.landing-inline-7
+      span.section-label Pr&oacute;ximos Eventos
+      h2.section-title Ferias de Empleo y Capacitaciones
+      p.section-desc Participa en nuestros eventos presenciales y virtuales dise&ntilde;ados para conectar talento con oportunidades reales.
+      div( class='events-grid landing-inline-25')
+
+        .event-card
+          img.event-card-img(
+            src='https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=600&q=75'
+            alt='Feria de Empleo'
+            width='600'
+            height='170'
+            loading='lazy'
+          )
+          .event-card-body
+            span.event-date-badge
+              span.material-symbols-outlined event
+              | 10 Oct 2026
+            h3.event-title Feria de Empleo UP &mdash; Edici&oacute;n Primavera
+            p.event-desc
+              | Conoce a m&aacute;s de 40 empresas reclutadoras en un solo lugar. Trae tu CV y prep&aacute;rate para entrevistas inmediatas en el campus central.
+            a.btn-event(href='/')
+              | Pre-registrarme
+              span.material-symbols-outlined.landing-inline-29() arrow_forward
+
+        .event-card
+          img.event-card-img(
+            src='https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=600&q=75'
+            alt='Taller de CV'
+            width='600'
+            height='170'
+            loading='lazy'
+          )
+          .event-card-body
+            span.event-date-badge
+              span.material-symbols-outlined event
+              | 24 Oct 2026
+            h3.event-title Taller: C&oacute;mo hacer un CV que impacte
+            p.event-desc
+              | Aprende a construir un curr&iacute;culum vitae irresistible con expertos en recursos humanos. Cupos limitados a 50 participantes. Virtual y gratuito.
+            a.btn-event(href='/')
+              | Inscribirme
+              span.material-symbols-outlined.landing-inline-29() arrow_forward
+
+        .event-card
+          img.event-card-img(
+            src='https://images.unsplash.com/photo-1515187029135-18ee286d815b?auto=format&fit=crop&w=600&q=75'
+            alt='Networking'
+            width='600'
+            height='170'
+            loading='lazy'
+          )
+          .event-card-body
+            span.event-date-badge
+              span.material-symbols-outlined event
+              | 07 Nov 2026
+            h3.event-title Networking Night: Conecta con L&iacute;deres
+            p.event-desc
+              | Una noche exclusiva para egresados y empresas. Convers&aacute; con directores, gerentes y reclutadores de las compa&ntilde;&iacute;as m&aacute;s importantes del pa&iacute;s.
+            a.btn-event(href='/')
+              | Asistir
+              span.material-symbols-outlined.landing-inline-29() arrow_forward
+
+  //- ============================================================
+  //- FOOTER
+  //- ============================================================
+  +publicFooterStrip()
+
+  //- ============================================================
+  //- SCRIPTS
+  //- ============================================================
+  +publicMenuScript()

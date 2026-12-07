@@ -1,0 +1,22 @@
+mixin jobCard(config)
+  .job-card
+    .job-card-top
+      .job-logo(class=config.logoClass)= config.logo
+      button.bookmark-btn(class={ saved: config.saved }, title=config.saved ? 'Guardado' : 'Guardar')
+        if config.saved
+          span.material-symbols-outlined(class=config.bookmarkIconClass) bookmark
+        else
+          span.material-symbols-outlined bookmark_border
+    .job-title= config.title
+    .job-company= config.company
+    .job-location
+      span.material-symbols-outlined location_on
+      | #{config.location}
+    .job-tags
+      each tag in config.tags
+        span.job-tag(class=tag.class)= tag.label
+    .job-footer
+      .job-date= config.date
+      a.btn-view(href=config.href || '/candidate/vacancies/1')
+        | Ver mas
+        span.material-symbols-outlined arrow_forward

@@ -1,0 +1,176 @@
+
+
+/* BREADCRUMB */
+.breadcrumb{display:flex;align-items:center;gap:6px;padding:1rem 0 0;font-size:0.75rem;font-weight:600;color:#94a3b8;letter-spacing:0.06em;text-transform:uppercase;}
+.breadcrumb a{color:#94a3b8;text-decoration:none;transition:color 0.2s;}
+.breadcrumb a:hover{color:var(--up-blue);}
+.breadcrumb-current{color:var(--up-blue);}
+.breadcrumb .material-symbols-outlined{font-size:0.85rem;}
+
+/* MAIN */
+.main-content{flex:1;max-width:1280px;margin:0 auto;width:100%;padding:0.5rem 1.5rem 4rem;}
+.detail-grid{display:grid;grid-template-columns:1fr 340px;gap:1.5rem;align-items:start;margin-top:1.5rem;}
+.card-body{padding:1.8rem 2rem;}
+
+/* JOB HEADER CARD */
+.job-header-card{padding:2rem;}
+.job-header-top{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin-bottom:1.4rem;}
+.job-header-left{flex:1;}
+.job-tags-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:0.9rem;}
+.job-tag{display:inline-flex;font-size:0.65rem;font-weight:700;padding:4px 11px;border-radius:50px;letter-spacing:0.07em;text-transform:uppercase;}
+.tag-urgent{background:#fef2f2;color:#dc2626;animation:urgentPulse 2s infinite;}
+@keyframes urgentPulse{0%,100%{opacity:1;}50%{opacity:0.7;}}
+.tag-new{background:#f0fdf4;color:#15803d;}
+.job-title-main{font-family:'Sora',sans-serif;font-size:1.7rem;font-weight:800;color:#0f172a;line-height:1.2;margin-bottom:6px;}
+.job-company-name{font-size:1rem;font-weight:700;color:var(--up-blue);letter-spacing:0.04em;text-transform:uppercase;}
+.job-header-actions{display:flex;gap:8px;flex-shrink:0;}
+.action-btn{width:40px;height:40px;border-radius:10px;border:1.5px solid #e2e8f0;background:#f8fafc;display:flex;align-items:center;justify-content:center;color:#64748b;cursor:pointer;transition:all 0.2s;}
+.action-btn:hover{border-color:var(--up-blue);color:var(--up-blue);background:#eff6ff;}
+.action-btn.saved{border-color:var(--up-gold);color:var(--up-gold);background:#fefce8;}
+.action-btn .material-symbols-outlined{font-size:1.15rem;}
+
+/* META STRIP */
+.meta-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid #f1f5f9;border-radius:0 0 14px 14px;overflow:hidden;margin:0 -2rem -2rem;}
+.meta-cell{padding:1rem 1.4rem;display:flex;flex-direction:column;gap:3px;border-right:1px solid #f1f5f9;}
+.meta-cell:last-child{border-right:none;}
+.meta-label{font-size:0.62rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#94a3b8;}
+.meta-value{font-family:'Sora',sans-serif;font-size:0.92rem;font-weight:800;color:#0f172a;}
+.meta-icon{display:flex;align-items:center;gap:5px;}
+.meta-icon .material-symbols-outlined{font-size:0.95rem;color:var(--up-blue);font-variation-settings:'FILL' 1;}
+
+/* CONTENT SECTIONS */
+.section{margin-bottom:1.8rem;}
+.section:last-child{margin-bottom:0;}
+.section-heading{display:flex;align-items:center;gap:9px;margin-bottom:1rem;padding-bottom:0.7rem;border-bottom:1px solid #f1f5f9;}
+.section-heading-icon{width:32px;height:32px;border-radius:9px;background:#eff6ff;display:flex;align-items:center;justify-content:center;color:var(--up-blue);flex-shrink:0;}
+.section-heading-icon .material-symbols-outlined{font-size:0.95rem;font-variation-settings:'FILL' 1;}
+.section-title{font-family:'Sora',sans-serif;font-size:1rem;font-weight:800;color:#0f172a;}
+.prose{font-size:0.88rem;color:#475569;line-height:1.8;}
+.prose p{margin-bottom:0.8rem;}
+.req-list{list-style:none;display:flex;flex-direction:column;gap:7px;}
+.req-list li{display:flex;align-items:flex-start;gap:8px;font-size:0.87rem;color:#475569;line-height:1.65;}
+.req-list li::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--up-blue);flex-shrink:0;margin-top:7px;}
+.req-list li strong{color:#1a2233;font-weight:600;}
+
+/* LANGUAGE TAGS */
+.lang-tags{display:flex;flex-wrap:wrap;gap:7px;}
+.lang-tag{display:inline-flex;align-items:center;gap:5px;background:#f8fafc;border:1.5px solid #e2e8f0;color:#334155;font-size:0.78rem;font-weight:600;padding:5px 12px;border-radius:8px;}
+.lang-tag .material-symbols-outlined{font-size:0.85rem;color:var(--up-blue);font-variation-settings:'FILL' 1;}
+.lang-level{font-size:0.68rem;font-weight:700;color:var(--up-blue);background:#eff6ff;padding:2px 6px;border-radius:4px;margin-left:4px;}
+
+/* BENEFITS GRID */
+.benefits-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.benefit-item{display:flex;align-items:center;gap:10px;padding:12px 14px;background:#f8fafc;border-radius:12px;border:1px solid #f1f5f9;transition:border-color 0.2s;}
+.benefit-item:hover{border-color:#bfdbfe;}
+.benefit-icon{width:36px;height:36px;border-radius:10px;background:#eff6ff;display:flex;align-items:center;justify-content:center;color:var(--up-blue);flex-shrink:0;}
+.benefit-icon .material-symbols-outlined{font-size:1rem;font-variation-settings:'FILL' 1;}
+.benefit-name{font-size:0.83rem;font-weight:700;color:#0f172a;}
+.benefit-desc{font-size:0.72rem;color:#94a3b8;margin-top:1px;}
+
+/* SKILL TAGS */
+.skill-tags{display:flex;flex-wrap:wrap;gap:7px;}
+
+/* APPLY CTA */
+.apply-card{background:linear-gradient(135deg,var(--up-blue) 0%,var(--up-blue-dark) 100%);border-radius:18px;padding:1.8rem;position:relative;overflow:hidden;}
+.apply-card::before{content:'';position:absolute;top:-50px;right:-50px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,0.04);}
+.apply-card::after{content:'';position:absolute;bottom:-30px;left:-30px;width:100px;height:100px;border-radius:50%;background:rgba(196,154,26,0.07);}
+.apply-match{display:flex;align-items:center;justify-content:space-between;margin-bottom:0.8rem;position:relative;z-index:1;}
+.match-label{font-size:0.7rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.6);}
+.match-pct{font-family:'Sora',sans-serif;font-size:1.4rem;font-weight:800;color:var(--up-gold-light);}
+.match-bar-bg{height:5px;background:rgba(255,255,255,0.15);border-radius:3px;margin-bottom:1.2rem;position:relative;z-index:1;}
+.match-bar{height:5px;border-radius:3px;background:var(--up-gold);}
+.match-items{display:flex;flex-direction:column;gap:6px;margin-bottom:1.2rem;position:relative;z-index:1;}
+.match-item{display:flex;align-items:center;gap:6px;font-size:0.75rem;}
+.match-item .material-symbols-outlined{font-size:0.9rem;font-variation-settings:'FILL' 1;}
+.mi-ok{color:#4ade80;}
+.mi-warn{color:#fbbf24;}
+.mi-miss{color:rgba(255,255,255,0.3);}
+.mi-text-ok{color:rgba(255,255,255,0.85);}
+.mi-text-warn{color:rgba(255,255,255,0.65);}
+.mi-text-miss{color:rgba(255,255,255,0.35);}
+.btn-apply{width:100%;height:50px;background:var(--up-gold);color:#fff;border:none;border-radius:12px;font-family:'Sora',sans-serif;font-size:0.95rem;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;transition:background 0.2s,transform 0.15s;position:relative;z-index:1;box-shadow:0 4px 14px rgba(0,0,0,0.15);}
+.btn-apply:hover{background:var(--up-gold-light);transform:translateY(-1px);}
+.apply-note{display:flex;align-items:center;justify-content:center;gap:5px;font-size:0.72rem;color:rgba(255,255,255,0.5);margin-top:8px;position:relative;z-index:1;}
+.apply-note .material-symbols-outlined{font-size:0.85rem;font-variation-settings:'FILL' 1;}
+
+/* COMPANY CARD */
+.company-card{padding:1.4rem;}
+.company-header{display:flex;align-items:center;gap:12px;margin-bottom:1rem;}
+.company-logo{width:48px;height:48px;border-radius:12px;background:#2d4a22;display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Sora',sans-serif;font-size:1rem;font-weight:800;flex-shrink:0;}
+.company-name{font-family:'Sora',sans-serif;font-size:0.95rem;font-weight:800;color:#0f172a;}
+.company-ruc{font-size:0.72rem;color:#94a3b8;margin-top:1px;}
+.company-desc{font-size:0.82rem;color:#64748b;line-height:1.7;margin-bottom:1rem;}
+.company-link{display:inline-flex;align-items:center;gap:5px;font-family:'Sora',sans-serif;font-size:0.78rem;font-weight:700;color:var(--up-blue);text-decoration:none;transition:color 0.2s,gap 0.2s;}
+.company-link:hover{color:var(--up-gold);gap:8px;}
+.company-link .material-symbols-outlined{font-size:0.9rem;}
+
+/* POSTING DETAILS CARD */
+.posting-card{padding:1.4rem;}
+.posting-card-title{font-family:'Sora',sans-serif;font-size:0.78rem;font-weight:800;color:#0f172a;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:1rem;display:flex;align-items:center;gap:7px;}
+.posting-card-title .material-symbols-outlined{font-size:0.95rem;color:var(--up-blue);font-variation-settings:'FILL' 1;}
+.detail-row{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px solid #f8fafc;}
+.detail-row:last-child{border-bottom:none;}
+.detail-row-icon{color:#94a3b8;margin-top:1px;flex-shrink:0;}
+.detail-row-icon .material-symbols-outlined{font-size:1rem;font-variation-settings:'FILL' 1;}
+.detail-row-label{font-size:0.62rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#94a3b8;}
+.detail-row-value{font-size:0.84rem;font-weight:600;color:#334155;}
+.detail-row-value.urgent{color:#dc2626;}
+.solicitudes-bar{display:flex;flex-direction:column;gap:4px;}
+.sol-track{height:5px;background:#f1f5f9;border-radius:3px;overflow:hidden;margin-top:4px;}
+.sol-fill{height:5px;border-radius:3px;background:linear-gradient(to right,var(--up-blue),var(--up-gold));}
+.sol-text{font-size:0.72rem;color:#94a3b8;margin-top:2px;}
+
+/* SIMILAR JOBS */
+.similar-title{font-family:'Sora',sans-serif;font-size:0.78rem;font-weight:800;color:#0f172a;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:0.8rem;display:flex;align-items:center;gap:7px;}
+.similar-title .material-symbols-outlined{font-size:0.95rem;color:var(--up-blue);font-variation-settings:'FILL' 1;}
+.similar-item{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid #f8fafc;cursor:pointer;transition:background 0.15s;border-radius:8px;}
+.similar-item:hover{background:#f8fafc;}
+.similar-item:last-child{border-bottom:none;}
+.similar-logo{width:36px;height:36px;border-radius:9px;background:#f1f5f9;display:flex;align-items:center;justify-content:center;font-family:'Sora',sans-serif;font-size:0.75rem;font-weight:800;color:var(--up-blue);flex-shrink:0;}
+.similar-job-title{font-family:'Sora',sans-serif;font-size:0.8rem;font-weight:700;color:#0f172a;}
+.similar-job-company{font-size:0.72rem;color:#64748b;}
+.similar-tag{display:inline-flex;font-size:0.6rem;font-weight:700;padding:2px 7px;border-radius:50px;margin-top:3px;}
+
+/* RESPONSIVE */
+@media(max-width:1024px){.detail-grid{grid-template-columns:1fr;}.sidebar{flex-direction:row;flex-wrap:wrap;}.sidebar>*{flex:1;min-width:280px;}.meta-strip{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:640px){.meta-strip{grid-template-columns:1fr 1fr;}.benefits-grid{grid-template-columns:1fr;}.job-header-card{padding:1.4rem;}.topbar-nav{display:none;}}
+.vacancies_details-inline-1 { max-width:180px; width:100%; height:auto; display:block }
+.vacancies_details-inline-2 { font-size:1.1rem }
+.vacancies_details-inline-3 { font-size:1.1rem }
+.vacancies_details-inline-4 { text-align:right }
+.vacancies_details-inline-5 { font-size:0.9rem;vertical-align:middle;font-variation-settings:"FILL" 1 }
+.vacancies_details-inline-6 { font-size:0.85rem }
+.vacancies_details-inline-7 { display:flex;flex-direction:column;gap:1.4rem }
+.vacancies_details-inline-8 { font-variation-settings:"FILL" 1 }
+.vacancies_details-inline-9 { width:78% }
+.vacancies_details-inline-10 { font-size:1.1rem;font-variation-settings:"FILL" 1 }
+.vacancies_details-inline-11 { display:flex;justify-content:space-between }
+.vacancies_details-inline-12 { width:45% }
+.vacancies_details-inline-13 { padding:1.4rem }
+.vacancies_details-inline-14 { background:#1a4731;color:#fff }
+.vacancies_details-inline-15 { background:#eff6ff;color:#1e40af }
+.vacancies_details-inline-16 { background:#0c3547;color:#fff }
+.vacancies_details-inline-17 { background:#fff7ed;color:#92400e }
+.vacancies_details-inline-18 { background:#1c3461;color:#fff }
+.vacancies_details-inline-19 { background:#faf5ff;color:#6d28d9 }
+.vacancies_details-inline-20 { font-size:1rem }
+.vacancies_details-inline-21 { display:flex;gap:1rem }
+.vacancies_details-inline-22 { color:#94a3b8;text-decoration:none;font-size:0.72rem }
+.vacancies_details-inline-23 { color:#94a3b8;text-decoration:none;font-size:0.72rem }
+.vacancies_details-inline-24 { color:#94a3b8;text-decoration:none;font-size:0.72rem }
+.vacancies_details-inline-25 { display:none;position:fixed;inset:0;background:rgba(0,20,50,0.65);backdrop-filter:blur(6px);z-index:500;align-items:center;justify-content:center;padding:1rem }
+.vacancies_details-inline-26 { background:#fff;border-radius:22px;box-shadow:0 24px 80px rgba(0,0,0,0.18);width:100%;max-width:480px;overflow:hidden }
+.vacancies_details-inline-27 { background:linear-gradient(135deg,var(--up-blue),var(--up-blue-dark));padding:1.6rem 2rem;display:flex;align-items:center;gap:12px }
+.vacancies_details-inline-28 { width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;color:var(--up-gold-light);flex-shrink:0 }
+.vacancies_details-inline-29 { font-variation-settings:"FILL" 1;font-size:1.3rem }
+.vacancies_details-inline-30 { font-family:Sora,sans-serif;font-size:1rem;font-weight:800;color:#fff }
+.vacancies_details-inline-31 { font-size:0.75rem;color:rgba(255,255,255,0.6);margin-top:2px }
+.vacancies_details-inline-32 { padding:1.6rem 2rem }
+.vacancies_details-inline-33 { font-size:0.85rem;color:#475569;line-height:1.75;margin-bottom:1rem }
+.vacancies_details-inline-34 { background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:10px 14px;font-size:0.78rem;color:#1e3a5f;line-height:1.65;margin-bottom:1.2rem }
+.vacancies_details-inline-35 { font-size:0.9rem;color:var(--up-blue);vertical-align:middle;margin-right:4px;font-variation-settings:"FILL" 1 }
+.vacancies_details-inline-36 { display:flex;gap:10px }
+.vacancies_details-inline-37 { flex:1;height:46px;background:var(--up-blue);color:#fff;border:none;border-radius:11px;font-family:Sora,sans-serif;font-size:0.88rem;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px; }
+.vacancies_details-inline-38 { font-size:1rem;font-variation-settings:"FILL" 1 }
+.vacancies_details-inline-39 { height:46px;padding:0 1.2rem;background:#f1f5f9;color:#64748b;border:none;border-radius:11px;font-family:Sora,sans-serif;font-size:0.85rem;font-weight:700;cursor:pointer; }
+.vacancies_details-inline-40 { font-size:1.1rem;font-variation-settings:\'FILL\' 1 }

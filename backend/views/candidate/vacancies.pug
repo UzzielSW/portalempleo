@@ -1,0 +1,294 @@
+doctype html
+html(lang='es')
+  head
+    meta(charset='UTF-8')
+    meta(name='viewport', content='width=device-width, initial-scale=1.0')
+    title Vacantes - Portal de Empleo UP
+    link(rel='preconnect', href='https://fonts.googleapis.com')
+    link(rel='preconnect', href='https://fonts.gstatic.com', crossorigin)
+    link(href='https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=DM+Sans:wght@400;500;600&display=swap', rel='stylesheet')
+    link(rel='stylesheet', href='https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200')
+    link(rel='stylesheet', href='/css/panel-common.css')
+    link(rel='stylesheet', href='/css/style.css')
+    link(rel='stylesheet', href='/css/candidate/vacancies.css')
+    link(rel="icon", type="image/x-icon", href="/images/favicon.ico")
+  include ../components/panel-topbar.pug
+  include ../components/job-card.pug
+  +panelTopbar({
+    logoClass: 'vacancies-inline-1',
+    navItems: [
+      { href: '/candidate/profile', label: 'Perfil' },
+      { href: '/candidate/vacancies', label: 'Vacantes', active: true },
+      { href: '/candidate/applications', label: 'Mis Postulaciones' }
+    ],
+    secondaryIcon: 'dark_mode',
+    secondaryIconClass: 'vacancies-inline-2',
+    secondaryTitle: 'Modo oscuro',
+    notificationIconClass: 'vacancies-inline-3',
+    userInfoClass: 'vacancies-inline-4',
+    userRoleClass: 'topbar-user-role',
+    avatarClass: 'topbar-avatar-placeholder',
+    userName: 'Ana Maria Garcia',
+    userRole: 'Estudiante',
+    avatar: 'AM'
+  })
+
+  //- MAIN
+  main.main-content
+
+    //- FILTER BAR
+    .filter-bar
+      .filter-search
+        span.material-symbols-outlined search
+        input(type='text' placeholder='Buscar cargo, empresa o palabra clave...')
+      .filter-sep
+      .filter-select-wrap
+        span.material-symbols-outlined school
+        select.filter-select
+          option(value='') Facultad
+          option FIEC - Informatica y Electronica
+          option FCI - Ciencias e Ingenieria
+          option FAECO - Administracion y Economia
+          option FDyRH - Derecho y RR.HH.
+          option FMVA - Medicina Veterinaria
+          option FJCA - Juridica, Ciencias y Adm.
+          option Todas las facultades
+        span.material-chevron.material-symbols-outlined.vacancies-inline-5() expand_more
+      .filter-select-wrap
+        span.material-symbols-outlined location_on
+        select.filter-select
+          option(value='') Provincia
+          option Panama
+          option Colon
+          option Chiriqui
+          option Veraguas
+          option Herrera
+          option Los Santos
+          option Bocas del Toro
+        span.material-chevron.material-symbols-outlined.vacancies-inline-6() expand_more
+      .filter-select-wrap
+        span.material-symbols-outlined schedule
+        select.filter-select
+          option(value='') Horario
+          option Tiempo completo
+          option Tiempo parcial
+          option Por horas
+          option Remoto
+          option Hibrido
+        span.material-chevron.material-symbols-outlined.vacancies-inline-7() expand_more
+      .filter-select-wrap
+        span.material-symbols-outlined business
+        select.filter-select
+          option(value='') Empresa
+          option Cable Onda
+          option BancoGeneral
+          option Copa Airlines
+          option Telered
+          option Melo S.A.
+          option Todas las empresas
+        span.material-chevron.material-symbols-outlined.vacancies-inline-8() expand_more
+      button.btn-all-filters
+        span.material-symbols-outlined.vacancies-inline-9() tune
+        | Todos los filtros
+      .filter-active-tags
+        span.filter-tag
+          | FIEC
+          span.material-symbols-outlined close
+        span.filter-tag
+          | Panama
+          span.material-symbols-outlined close
+        span.filter-tag
+          | Tiempo completo
+          span.material-symbols-outlined close
+
+    //- RESULTS HEADER
+    .results-header
+      div
+        .results-title Vacantes Disponibles
+        .results-count Mostrando 128 oportunidades para tu perfil
+      .sort-wrap
+        .sort-label Ordenar por:
+        .filter-select-wrap.vacancies-inline-10()
+          select.sort-select
+            option Mas recientes
+            option Mas relevantes
+            option Mejor salario
+            option Cierre proximo
+          span.vacancies-inline-11() expand_more
+
+    -
+      const jobVacancies = [
+        {
+          logo: 'CO',
+          saved: true,
+          bookmarkIconClass: 'vacancies-inline-12',
+          title: 'Desarrollador Frontend',
+          company: 'Cable Onda S.A.',
+          location: 'Parque Lefevre, Panama',
+          tags: [
+            { label: 'Tiempo Completo', class: 'tag-full' },
+            { label: 'FIEC', class: 'tag-faculty' }
+          ],
+          date: 'Publicado hoy',
+          href: '/candidate/vacancies/1'
+        },
+        {
+          logo: 'BG',
+          logoClass: 'vacancies-inline-13',
+          saved: false,
+          title: 'Analista de Sistemas Jr.',
+          company: 'BancoGeneral',
+          location: 'Marbella, Panama',
+          tags: [
+            { label: 'Tiempo Completo', class: 'tag-full' },
+            { label: 'Urgente', class: 'tag-urgent' }
+          ],
+          date: 'Hace 2 horas',
+          href: '/candidate/vacancies/1'
+        },
+        {
+          logo: 'CA',
+          logoClass: 'vacancies-inline-14',
+          saved: false,
+          title: 'Practicante de TI',
+          company: 'Copa Airlines',
+          location: 'Tocumen, Panama',
+          tags: [
+            { label: 'Tiempo Parcial', class: 'tag-part' },
+            { label: 'FIEC', class: 'tag-faculty' }
+          ],
+          date: 'Hace 3 dias',
+          href: '/candidate/vacancies/1'
+        },
+        {
+          logo: 'TL',
+          logoClass: 'vacancies-inline-15',
+          saved: false,
+          title: 'Tecnico de Soporte',
+          company: 'Telered Panama',
+          location: 'El Dorado, Panama',
+          tags: [
+            { label: 'Tiempo Completo', class: 'tag-full' }
+          ],
+          date: 'Hace 4 dias',
+          href: '/candidate/vacancies/1'
+        },
+        {
+          logo: 'ML',
+          logoClass: 'vacancies-inline-16',
+          saved: false,
+          title: 'Asistente de Logistica',
+          company: 'Melo S.A.',
+          location: 'Bella Vista, Panama',
+          tags: [
+            { label: 'Tiempo Completo', class: 'tag-full' },
+            { label: 'FAECO', class: 'tag-faculty' }
+          ],
+          date: 'Hace 5 dias',
+          href: '/candidate/vacancies/1'
+        },
+        {
+          logo: 'RS',
+          logoClass: 'vacancies-inline-17',
+          saved: false,
+          title: 'Cloud Data Engineer',
+          company: 'Rootstack',
+          location: 'Remoto / Ciudad de Panama',
+          tags: [
+            { label: 'Remoto', class: 'tag-remote' },
+            { label: 'Hibrido', class: 'tag-hybrid' }
+          ],
+          date: 'Hace 1 semana',
+          href: '/candidate/vacancies/1'
+        },
+        {
+          logo: 'PR',
+          logoClass: 'vacancies-inline-18',
+          saved: false,
+          title: 'Pasante de Marketing Digital',
+          company: 'Productos Roca',
+          location: 'San Francisco, Panama',
+          tags: [
+            { label: 'Tiempo Parcial', class: 'tag-part' },
+            { label: 'FAECO', class: 'tag-faculty' }
+          ],
+          date: 'Hace 1 semana',
+          href: '/candidate/vacancies/1'
+        },
+        {
+          logo: 'AT',
+          logoClass: 'vacancies-inline-19',
+          saved: false,
+          title: 'Desarrollador Backend Node.js',
+          company: 'Arrocha Tecnologia',
+          location: 'Ciudad de Panama',
+          tags: [
+            { label: 'Tiempo Completo', class: 'tag-full' },
+            { label: 'Contrato', class: 'tag-contract' }
+          ],
+          date: 'Hace 2 semanas',
+          href: '/candidate/vacancies/1'
+        }
+      ];
+
+    //- JOBS GRID
+    .jobs-grid
+      each job in jobVacancies
+        +jobCard(job)
+
+    //- PAGINATION
+    .pagination
+      button.page-btn.nav
+        span.material-symbols-outlined.vacancies-inline-20() chevron_left
+      button.page-btn.active 1
+      button.page-btn 2
+      button.page-btn 3
+      span.page-dots ...
+      button.page-btn 12
+      button.page-btn.nav
+        span.material-symbols-outlined.vacancies-inline-21() chevron_right
+
+  script.
+    // Bookmark toggle
+    document.querySelectorAll('.bookmark-btn').forEach(function(btn) {
+      btn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        var icon = this.querySelector('.material-symbols-outlined');
+        if(this.classList.contains('saved')) {
+          this.classList.remove('saved');
+          icon.textContent = 'bookmark_border';
+          icon.style.fontVariationSettings = '"FILL" 0';
+        } else {
+          this.classList.add('saved');
+          icon.textContent = 'bookmark';
+          icon.style.fontVariationSettings = '"FILL" 1';
+        }
+      });
+    });
+
+    // Card click -> detail
+    document.querySelectorAll('.job-card').forEach(function(card) {
+      card.addEventListener('click', function(e) {
+        if(e.target.closest('.bookmark-btn')) return;
+        var link = this.querySelector('.btn-view');
+        if(link) window.location.href = link.getAttribute('href');
+      });
+    });
+
+    // Filter tag remove
+    document.querySelectorAll('.filter-tag').forEach(function(tag) {
+      tag.addEventListener('click', function() { this.remove(); });
+    });
+
+    // Responsive grid
+    function applyR() {
+      var w = window.innerWidth;
+      var g = document.querySelector('.jobs-grid');
+      if(!g) return;
+      if(w < 480) g.style.gridTemplateColumns = '1fr';
+      else if(w < 768) g.style.gridTemplateColumns = 'repeat(2, 1fr)';
+      else if(w < 1100) g.style.gridTemplateColumns = 'repeat(3, 1fr)';
+      else g.style.gridTemplateColumns = 'repeat(4, 1fr)';
+    }
+    applyR();
+    window.addEventListener('resize', applyR);

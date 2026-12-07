@@ -1,0 +1,24 @@
+mixin adminUserRow(config)
+  .usr-row(onclick=config.rowOnclick)
+    .usr-identity
+      .usr-avatar(class=config.avatarClass)= config.initials
+      div
+        .usr-name= config.name
+        .usr-email!= config.email
+    span.usr-role-pill(class=config.roleClass)= config.role
+    div
+      .usr-date= config.registered
+      .usr-date-sub= config.registeredAgo
+    div
+      .usr-activity= config.activity
+      .usr-activity-sub(class=config.activitySubClass)= config.activitySub
+    span.sbadge(class=config.statusClass)
+      .sdot
+      | #{config.status}
+    .row-actions
+      each action in config.actions
+        if action.primary
+          button(class=action.class, onclick=action.onclick)= action.label
+        else
+          button.act-icon-btn(class=action.class, onclick=action.onclick, title=action.title)
+            span.material-symbols-outlined= action.icon

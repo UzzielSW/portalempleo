@@ -1,0 +1,27 @@
+mixin userRow(config)
+  .usr-row(onclick=config.rowOnclick)
+    .usr-identity
+      .usr-avatar(class=config.avatarClass)
+        | #{config.initials}
+        if config.online
+          .usr-online
+      div
+        .usr-name= config.name
+        .usr-email= config.email
+    .cedula-cell= config.identity
+    div
+      div(class=config.facultyClass)!= config.faculty
+      .fac-sub= config.facultySub
+    span.type-pill(class=config.typeClass)= config.type
+    .status-cell
+      .sdot(class=config.statusDotClass)
+      span(class=config.statusTextClass)= config.statusText
+    .row-actions
+      each action in config.actions
+        if action.primary
+          button.act-primary-btn(class=action.class, onclick=action.onclick)
+            span.material-symbols-outlined= action.icon
+            | #{action.label}
+        else
+          button.act-icon-btn(class=action.class, onclick=action.onclick, title=action.title)
+            span.material-symbols-outlined= action.icon

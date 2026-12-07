@@ -1,0 +1,27 @@
+mixin convenioCard(config)
+  .sol-card(class={ selected: config.selected }, class=config.cardClass, onclick=config.onclick || 'selectCard(this)')
+    .sol-top
+      .sol-logo(class=config.logoClass)= config.logo
+      div
+        .sol-name= config.name
+        .sol-sector= config.sector
+      .sol-badge
+        span.sbadge(class=config.statusClass)
+          .sdot
+          | #{config.status}
+    .sol-meta
+      .sol-meta-item
+        span.material-symbols-outlined badge
+        | #{config.ruc}
+      .sol-meta-item(class=config.dateItemClass)
+        span.material-symbols-outlined(class=config.dateIconClass)= config.dateIcon || 'calendar_month'
+        | #{config.dateLabel}
+    .sol-progress-row
+      .sol-prog-label
+        span= config.progressLabel || 'Documentos revisados'
+        span= config.progressCount
+      .sol-prog-bar-bg
+        .sol-prog-bar(class=config.barClass)
+    if config.action
+      div(class=config.actionWrapperClass)
+        button.btn-secondary(class=config.action.class, onclick=config.action.onclick)= config.action.label

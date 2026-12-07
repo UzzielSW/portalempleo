@@ -1,0 +1,380 @@
+doctype html
+html(lang='es')
+  head
+    meta(charset='UTF-8')
+    meta(name='viewport', content='width=device-width, initial-scale=1.0')
+    title Control de Usuarios - Panel Admin UP
+    link(rel='stylesheet', href='/css/panel-common.css')
+    link(rel='stylesheet', href='/css/administrator/users.css')
+    link(rel='preconnect', href='https://fonts.googleapis.com')
+    link(rel='preconnect', href='https://fonts.gstatic.com', crossorigin)
+    link(href='https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=DM+Sans:wght@400;500;600&display=swap', rel='stylesheet')
+    link(rel='stylesheet', href='https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200')
+    link(rel="icon", type="image/x-icon", href="/images/favicon.ico")
+  include ../components/admin-topbar.pug
+  +adminTopbar({
+    logoClass: 'users-inline-1',
+    navWrapperClass: 'users-inline-2',
+    notificationClass: 'users-inline-5',
+    avatar: 'CP',
+    navItems: [
+      { class: 'users-inline-3', href: '/administrator/dashboard', icon: 'dashboard', label: 'Dashboard' },
+      { href: '/administrator/employers', icon: 'domain_verification', label: 'Validar empresas' },
+      { class: 'active', href: '#', icon: 'manage_accounts', label: 'Usuarios' }
+    ]
+  })
+
+  //- MAIN
+  main.main-content
+
+    //- PAGE HEADER
+    .page-header
+      div
+        h1.page-title Gestion de Usuarios
+        .page-subtitle Administra el acceso, valida cuentas y supervisa la actividad de candidatos y empleadores del sistema.
+
+    include ../components/metric-card.pug
+
+    //- KPI ROW (5 clickable)
+    .kpi-row
+      +metricCard({ cardClass: 'kpi-blue active-filter', iconClass: 'kpi-icon-blue', icon: 'group', label: 'Total Usuarios', value: '12,623', onclick: 'filterKpi(this,"todos")' })
+      +metricCard({ cardClass: 'kpi-green', iconClass: 'kpi-icon-green', icon: 'check_circle', label: 'Activos', value: '12,204', onclick: 'filterKpi(this,"activos")' })
+      +metricCard({ cardClass: 'kpi-gold', iconClass: 'kpi-icon-gold', icon: 'hourglass_top', label: 'Pendientes', value: '207', onclick: 'filterKpi(this,"pendientes")' })
+      +metricCard({ cardClass: 'kpi-red', iconClass: 'kpi-icon-red', icon: 'block', label: 'Bloqueados', value: '12', onclick: 'filterKpi(this,"bloqueados")' })
+      +metricCard({ cardClass: 'kpi-purple', iconClass: 'kpi-icon-purple', icon: 'business', label: 'Empresas', value: '161', onclick: 'filterKpi(this,"empleadores")' })
+
+
+    //- TOOLBAR
+    .toolbar
+      .search-box
+        span.material-symbols-outlined search
+        input(type='text' placeholder='Buscar por nombre, correo o cedula...')
+      .fsel-wrap.faculty-filter
+        span.material-symbols-outlined.fsel-icon school
+        select.fsel(aria-label='Filtrar por facultad o empresa')
+          option Todas las Facultades / Empresas
+          option FIEC - Informatica
+          option FAECO - Economia
+          option FCI - Ciencias
+          option FM - Medicina
+          option FJCA - Derecho
+          optgroup(label='Empresas')
+            option Tech Solutions S.A.
+        span.material-symbols-outlined.fchev expand_more
+      .fsel-wrap.type-filter
+        span.material-symbols-outlined.fsel-icon manage_accounts
+        select.fsel(aria-label='Filtrar por tipo de usuario')
+          option Todos los tipos
+          option Candidato - Estudiante
+          option Candidato - Egresado
+          option Empleador
+          option Administrador
+        span.material-symbols-outlined.fchev expand_more
+
+    //- STATUS TABS
+    .status-tabs
+      button.stab.active(onclick='setTab(this)')
+        | Todos
+        span.stab-count 12,623
+      button.stab(onclick='setTab(this)')
+        span.stab-dot.users-inline-15()
+        | Activos
+        span.stab-count 12,204
+      button.stab(onclick='setTab(this)')
+        span.stab-dot.users-inline-16()
+        | Pendientes Verificacion
+        span.stab-count 207
+      button.stab(onclick='setTab(this)')
+        span.stab-dot.users-inline-17()
+        | Inactivos
+        span.stab-count 200
+      button.stab(onclick='setTab(this)')
+        span.stab-dot.users-inline-18()
+        | Bloqueados
+        span.stab-count 12
+
+    //- TABLE
+    .table-card
+      .table-head
+        .th Nombre completo
+        .th Cedula / RUC
+        .th Facultad / Empresa
+        .th Tipo
+        .th Estado
+        .th Acciones
+
+      include ../components/user-row.pug
+      +userRow({ rowOnclick: 'openDrawer("alejandro")', avatarClass: 'users-inline-19', initials: 'AM', online: true, name: 'Alejandro Morales Rios', email: 'a.morales@up.ac.pa', identity: '8-942-1234', facultyClass: 'users-inline-20', faculty: 'Ingenieria', facultySub: 'FIEC &middot; 9no Sem.', typeClass: 'tp-student', type: 'Estudiante', statusDotClass: 'active', statusTextClass: 'status-active', statusText: 'Activo', actions: [{ primary: true, onclick: 'event.stopPropagation();openDrawer("alejandro")', icon: 'person', label: 'Ver' }, { class: 'danger', onclick: 'event.stopPropagation()', title: 'Suspender', icon: 'block' }] })
+      +userRow({ rowOnclick: 'openDrawer("lucia")', avatarClass: 'users-inline-22', initials: 'LR', name: 'Lucia Rodriguez Soto', email: 'l.rodriguez@up.ac.pa', identity: 'PE-10-552', facultyClass: 'users-inline-23', faculty: 'Negocios', facultySub: 'FAECO &middot; Egresada 2021', typeClass: 'tp-grad', type: 'Egresada', statusDotClass: 'active', statusTextClass: 'status-active', statusText: 'Activo', actions: [{ primary: true, onclick: 'event.stopPropagation();openDrawer("lucia")', icon: 'person', label: 'Ver' }, { class: 'danger', onclick: 'event.stopPropagation()', title: 'Suspender', icon: 'block' }] })
+      +userRow({ rowOnclick: 'openDrawer("javier")', avatarClass: 'users-inline-25', initials: 'JP', name: 'Javier Perez Mendez', email: 'j.perez@up.ac.pa', identity: '4-771-902', facultyClass: 'users-inline-26', faculty: 'Humanidades', facultySub: 'FHC &middot; 5to Sem.', typeClass: 'tp-student', type: 'Estudiante', statusDotClass: 'active', statusTextClass: 'status-active', statusText: 'Activo', actions: [{ primary: true, onclick: 'event.stopPropagation();openDrawer("javier")', icon: 'person', label: 'Ver' }, { class: 'danger', onclick: 'event.stopPropagation()', title: 'Suspender', icon: 'block' }] })
+      +userRow({ rowOnclick: 'openDrawer("carolina")', avatarClass: 'users-inline-30', initials: 'CH', name: 'Carolina Herrera Vega', email: 'c.herrera@up.ac.pa', identity: '8-112-2334', facultyClass: 'users-inline-31', faculty: 'Salud', facultySub: 'FM &middot; Egresada 2020', typeClass: 'tp-grad', type: 'Egresada', statusDotClass: 'active', statusTextClass: 'status-active', statusText: 'Activo', actions: [{ primary: true, onclick: 'event.stopPropagation();openDrawer("carolina")', icon: 'person', label: 'Ver' }, { class: 'danger', onclick: 'event.stopPropagation()', title: 'Suspender', icon: 'block' }] })
+      +userRow({ rowOnclick: 'openDrawer("mariana")', avatarClass: 'users-inline-33', initials: 'MV', online: true, name: 'Mariana Velasquez Torres', email: 'm.velasquez@techsolutions.com.pa', identity: '8-345-6789', facultyClass: 'users-inline-34', faculty: 'Tech Solutions S.A.', facultySub: 'Validacion de cuenta empresarial', typeClass: 'tp-employer', type: 'Empresa', statusDotClass: 'pending', statusTextClass: 'status-pending', statusText: 'Pendiente', actions: [{ class: 'approve', onclick: 'event.stopPropagation()', title: 'Aprobar cuenta', icon: 'check_circle' }, { primary: true, onclick: 'event.stopPropagation();openDrawer("mariana")', icon: 'person', label: 'Ver' }, { class: 'danger', onclick: 'event.stopPropagation()', title: 'Rechazar', icon: 'close' }] })
+      +userRow({ rowOnclick: 'openDrawer("luis")', avatarClass: 'users-inline-36', initials: 'LM', name: 'Luis Martinez Noriega', email: 'l.martinez@up.ac.pa', identity: '2-124-899', facultyClass: 'users-inline-37', faculty: 'Ingenieria', facultySub: 'FIEC &middot; Egresado 2019', typeClass: 'tp-grad', type: 'Egresado', statusDotClass: 'blocked', statusTextClass: 'status-blocked', statusText: 'Bloqueado', actions: [{ class: 'approve', onclick: 'event.stopPropagation()', title: 'Desbloquear', icon: 'lock_open' }, { primary: true, class: 'users-inline-40', onclick: 'event.stopPropagation();openDrawer("luis")', icon: 'person', label: 'Ver' }] })
+
+      include ../components/table-footer.pug
+      +tableFooter({
+        infoBefore: 'Mostrando',
+        highlightStart: ' 1-10',
+        infoMiddle: ' de',
+        highlightEnd: ' 12,623',
+        infoAfter: ' usuarios',
+        pages: [
+          { icon: 'chevron_left', iconClass: 'users-inline-41', disabled: true },
+          { label: '1', class: 'active' },
+          { label: '2' },
+          { label: '3' },
+          { label: '...', class: 'users-inline-42' },
+          { label: '1,263' },
+          { icon: 'chevron_right', iconClass: 'users-inline-43' }
+        ]
+      })
+
+  //- DRAWER OVERLAY
+  #drawer-overlay.drawer-overlay(onclick='closeDrawer()')
+  #main-drawer.drawer
+    //- Drawer header dinamico
+    .dh
+      .dh-top
+        span.users-inline-45() Perfil de Usuario
+        button.dh-close(onclick='closeDrawer()')
+          span.material-symbols-outlined close
+      .dh-identity
+        .dh-avatar#drawer-avatar.users-inline-46() AM
+        div
+          .dh-name#drawer-name Alejandro Morales Rios
+          .dh-meta#drawer-meta a.morales@up.ac.pa &middot; Candidato &middot; FIEC
+      .dh-stats
+        .dh-stat
+          .dh-stat-val 3
+          .dh-stat-label Postulaciones
+        .dh-stat
+          .dh-stat-val 12
+          .dh-stat-label Meses activo
+        .dh-stat
+          .dh-stat-val 1.9
+          .dh-stat-label Indice UP
+    .drawer-tabs
+      button.dtab.active#dtab-perfil(onclick='switchDTab("perfil")')
+        span.material-symbols-outlined person
+        | Perfil
+      button.dtab#dtab-actividad(onclick='switchDTab("actividad")')
+        span.material-symbols-outlined timeline
+        | Actividad
+      button.dtab#dtab-gestion(onclick='switchDTab("gestion")')
+        span.material-symbols-outlined admin_panel_settings
+        | Gestion
+    .drawer-body
+      //- PANEL PERFIL
+      #dpanel-perfil.dpanel.active
+        include ../components/info-row.pug
+        .ds-section-title Informacion Personal
+        .info-card
+          +infoRow({ icon: 'badge', iconContainerClass: 'info-row-icon', labelClass: 'info-label', valueClass: 'info-value mono', label: 'Cedula de Identidad', value: '8-942-1234' })
+          +infoRow({ icon: 'mail', iconContainerClass: 'info-row-icon', labelClass: 'info-label', valueClass: 'info-value', label: 'Correo Institucional', value: 'a.morales@up.ac.pa' })
+          +infoRow({ icon: 'call', iconContainerClass: 'info-row-icon', labelClass: 'info-label', valueClass: 'info-value', label: 'Telefono', value: '+507 6XXX-XXXX' })
+          +infoRow({ icon: 'location_on', iconContainerClass: 'info-row-icon', labelClass: 'info-label', valueClass: 'info-value', label: 'Ubicacion', value: 'Panama, Panama' })
+        .ds-section-title Formacion Academica
+        .info-card
+          +infoRow({ icon: 'school', iconContainerClass: 'info-row-icon', labelClass: 'info-label', valueClass: 'info-value', label: 'Carrera', value: 'Ingenieria en Sistemas y Computacion' })
+          +infoRow({ icon: 'corporate_fare', iconContainerClass: 'info-row-icon', labelClass: 'info-label', valueClass: 'info-value', label: 'Facultad', valueHtml: 'FIEC &mdash; Universidad de Panama' })
+          +infoRow({ icon: 'calendar_month', iconContainerClass: 'info-row-icon', labelClass: 'info-label', valueClass: 'info-value', label: 'Semestre / Año', valueHtml: '9no Semestre &mdash; Ingreso 2021' })
+          +infoRow({ icon: 'grade', iconContainerClass: 'info-row-icon', labelClass: 'info-label', valueClass: 'info-value', label: 'Indice Academico', value: '1.9 / 3.0' })
+        .ds-section-title Habilidades Declaradas
+        .tag-cloud
+          span.skill-tag React.js
+          span.skill-tag Node.js
+          span.skill-tag HTML / CSS
+          span.skill-tag SQL
+          span.skill-tag Git
+          span.skill-tag Figma
+          span.skill-tag Python
+        .ds-section-title Estado de Cuenta
+        .info-card
+          +infoRow({ icon: 'calendar_today', iconContainerClass: 'info-row-icon', labelClass: 'info-label', valueClass: 'info-value', label: 'Registro en el sistema', value: '12 de Octubre, 2023' })
+          +infoRow({ icon: 'login', iconContainerClass: 'info-row-icon', labelClass: 'info-label', valueClass: 'info-value', label: 'Ultima sesion', value: 'Hoy, 09:41 AM (sesion activa)' })
+          +infoRow({ icon: 'verified_user', iconContainerClass: 'info-row-icon', labelClass: 'info-label', valueClass: 'info-value users-inline-47', label: 'Estado de verificacion', valueHtml: 'Cuenta verificada &mdash; 14 Oct, 2023' })
+          +infoRow({ icon: 'manage_accounts', iconContainerClass: 'info-row-icon', labelClass: 'info-label', valueClass: 'info-value', label: 'Tipo de cuenta', valueHtml: 'Candidato &mdash; Estudiante activo UP' })
+
+      //- PANEL ACTIVIDAD
+      #dpanel-actividad.dpanel
+        .ds-section-title Resumen de Actividad
+        div.users-inline-48()
+          div.users-inline-49()
+            div.users-inline-50() 3
+            div.users-inline-51() Postulaciones
+          div.users-inline-52()
+            div.users-inline-53() 5
+            div.users-inline-54() Guardadas
+          div.users-inline-55()
+            div.users-inline-56() 12
+            div.users-inline-57() Sesiones
+        .ds-section-title Historial de Eventos
+        .act-timeline
+          .at-item
+            .at-dot.at-dot-blue
+              span.material-symbols-outlined login
+            div
+              .at-text
+                strong Inicio de sesion
+                |  desde Panama City
+              .at-time Hoy, 09:41 AM
+          .at-item
+            .at-dot.at-dot-green
+              span.material-symbols-outlined send
+            div
+              .at-text Postulacion enviada a
+                strong  Desarrollador Frontend &mdash; Rootstack
+              .at-time 12 Oct, 2025
+          .at-item
+            .at-dot.at-dot-blue
+              span.material-symbols-outlined edit
+            div
+              .at-text
+                strong Perfil actualizado:
+                |  habilidades y experiencia
+              .at-time 08 Oct, 2025
+          .at-item
+            .at-dot.at-dot-gold
+            div
+              .at-text Postulacion enviada a
+                strong  Analista de Datos &mdash; Cable Onda
+              .at-time 01 Oct, 2025
+          .at-item
+            .at-dot.at-dot-green
+              span.material-symbols-outlined how_to_reg
+            div
+              .at-text
+                strong Cuenta verificada
+                |  por Carolina Perez (Admin)
+              .at-time 14 Oct, 2023
+
+      //- PANEL GESTION
+      #dpanel-gestion.dpanel
+        .ds-section-title Gestion de Cuenta
+        .mgmt-section
+          .mgmt-label Estado de la cuenta
+          select.mgmt-select
+            option(selected) Activo
+            option Suspendido
+            option Bloqueado
+        .mgmt-section
+          .mgmt-label Tipo / Rol en el sistema
+          select.mgmt-select
+            option(selected) Candidato - Estudiante
+            option Candidato - Egresado
+            option Empleador
+            option Administrador
+        .mgmt-section
+          .mgmt-label Motivo de cambio (requerido si suspende o bloquea)
+          textarea.mgmt-textarea(placeholder='Describe el motivo del cambio de estado...')
+        .mgmt-action-row
+          button.mgmt-btn.mb-blue
+            span.material-symbols-outlined save
+            | Guardar Cambios
+          button.mgmt-btn.mb-outline
+            span.material-symbols-outlined mail
+            | Enviar Mensaje
+        .ds-section-title.users-inline-58() Notas Internas del Admin
+        textarea.mgmt-textarea.users-inline-59(placeholder='Notas internas visibles solo para administradores...' )
+        button.mgmt-btn.mb-outline.users-inline-60()
+          span.material-symbols-outlined note_add
+          | Guardar Nota
+        .danger-zone
+          .dz-title
+            span.material-symbols-outlined dangerous
+            | Zona de Riesgo
+          .dz-text Esta accion eliminara permanentemente la cuenta del usuario, incluyendo su historial de postulaciones, perfil y datos asociados. Esta accion no puede deshacerse.
+          button.dz-btn
+            span.material-symbols-outlined delete_forever
+            | Eliminar Cuenta Permanentemente
+
+    .drawer-footer
+      button.df-btn.df-primary
+        span.material-symbols-outlined save
+        | Guardar Cambios
+      button.df-btn.df-outline(onclick='closeDrawer()')
+        span.material-symbols-outlined close
+        | Cerrar
+
+  //- MODAL: NUEVO USUARIO
+  #modal-nuevo-usuario.modal-overlay
+    .modal
+      .modal-header.users-inline-61()
+        .modal-title Crear Nuevo Usuario
+        button.modal-close-btn(onclick='closeModal("nuevo-usuario")')
+          span.material-symbols-outlined close
+      .modal-body
+        .m-label Nombre completo
+        input.m-input(type='text' placeholder='Nombre y apellidos')
+        .m-label Correo electronico institucional
+        input.m-input(type='email' placeholder='usuario@up.ac.pa')
+        .m-label Cedula de identidad
+        input.m-input(type='text' placeholder='Ej. 8-000-0000')
+        .m-label Tipo de cuenta
+        select.m-select
+          option Candidato - Estudiante
+          option Candidato - Egresado
+          option Empleador
+          option Administrador
+        .m-label Facultad (si es candidato UP)
+        select.m-select
+          option Seleccionar...
+          option FIEC - Informatica
+          option FAECO - Economia
+          option FCI - Ciencias
+          option FM - Medicina
+          option FJCA - Derecho
+          option FHC - Humanidades
+        .m-label Contrasena temporal
+        input.m-input(type='password' placeholder='Minimo 8 caracteres')
+        .m-label Notas iniciales (opcional)
+        textarea.m-textarea(placeholder='Observaciones sobre este usuario...')
+      .modal-footer
+        button.btn-secondary(onclick='closeModal("nuevo-usuario")') Cancelar
+        button.btn-primary
+          span.material-symbols-outlined person_add
+          | Crear Usuario
+
+  script.
+    function openDrawer(key) {
+      document.getElementById('drawer-overlay').classList.add('open');
+      document.getElementById('main-drawer').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeDrawer() {
+      document.getElementById('drawer-overlay').classList.remove('open');
+      document.getElementById('main-drawer').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    function switchDTab(tab) {
+      document.querySelectorAll('.dtab').forEach(function(t){ t.classList.remove('active'); });
+      document.querySelectorAll('.dpanel').forEach(function(p){ p.classList.remove('active'); });
+      document.getElementById('dtab-' + tab).classList.add('active');
+      document.getElementById('dpanel-' + tab).classList.add('active');
+    }
+    function setTab(el) {
+      document.querySelectorAll('.stab').forEach(function(t){ t.classList.remove('active'); });
+      el.classList.add('active');
+    }
+    function filterKpi(el, type) {
+      document.querySelectorAll('.kpi-card').forEach(function(c){ c.classList.remove('active-filter'); });
+      el.classList.add('active-filter');
+    }
+    function openModal(id) {
+      var m = document.getElementById('modal-' + id);
+      if(m){ m.classList.add('open'); document.body.style.overflow = 'hidden'; }
+    }
+    function closeModal(id) {
+      var m = document.getElementById('modal-' + id);
+      if(m){ m.classList.remove('open'); document.body.style.overflow = ''; }
+    }
+    document.querySelectorAll('.modal-overlay').forEach(function(o){
+      o.addEventListener('click', function(e){ if(e.target === this){ this.classList.remove('open'); document.body.style.overflow = ''; } });
+    });
+    function applyR(){
+      var w = window.innerWidth;
+      var kg = document.querySelector('.kpi-row');
+      if(kg) kg.style.gridTemplateColumns = w < 640 ? 'repeat(2,1fr)' : w < 900 ? 'repeat(3,1fr)' : 'repeat(5,1fr)';
+    }
+    applyR();
+    window.addEventListener('resize', applyR);

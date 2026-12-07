@@ -1,0 +1,17 @@
+mixin tableFooter(config)
+  .table-footer
+    .tf-info
+      | #{config.infoBefore}
+      if config.highlightStart
+        strong= config.highlightStart
+      | #{config.infoMiddle}
+      if config.highlightEnd
+        strong= config.highlightEnd
+      | #{config.infoAfter}
+    .tf-pages
+      each page in config.pages
+        button.page-btn(class=page.class, disabled=page.disabled)
+          if page.icon
+            span.material-symbols-outlined(class=page.iconClass)= page.icon
+          else
+            | #{page.label}

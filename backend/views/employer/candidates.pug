@@ -1,0 +1,345 @@
+doctype html
+html(lang='es')
+  head
+    meta(charset='UTF-8')
+    meta(name='viewport', content='width=device-width, initial-scale=1.0')
+    title Gestion de Candidatos - Portal de Empleo UP
+    link(rel='stylesheet', href='/css/panel-common.css')
+    link(rel='stylesheet', href='/css/employer/candidates.css')
+    link(rel='preconnect', href='https://fonts.googleapis.com')
+    link(rel='preconnect', href='https://fonts.gstatic.com', crossorigin)
+    link(href='https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=DM+Sans:wght@400;500;600&display=swap', rel='stylesheet')
+    link(rel='stylesheet', href='https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200')
+    link(rel="icon", type="image/x-icon", href="/images/favicon.ico")
+  include ../components/panel-topbar.pug
+  +panelTopbar({
+    logoClass: 'candidates-inline-1',
+    navItems: [
+      { href: '/employer/profile', label: 'Perfil' },
+      { href: '/employer/vacancies', label: 'Vacantes' },
+      { href: '/employer/candidates', label: 'Candidatos', active: true }
+    ],
+    notificationIconClass: 'candidates-inline-3',
+    userInfoClass: 'candidates-inline-4',
+    userRoleClass: 'topbar-user-sub',
+    avatarClass: 'topbar-avatar',
+    userName: 'Admin Reclutamiento',
+    userRole: 'Tech Solutions S.A.',
+    avatar: 'TS'
+  })
+
+  //- MAIN
+  main.main-content
+
+    //- PAGE HEADER
+    .page-header
+      div
+        h1.page-title Gestion de Candidatos
+        .page-subtitle Visualiza y gestiona el flujo de talento para tus vacantes activas.
+      .header-actions
+
+    //- FILTER BAR
+    .filter-bar
+      .filter-search
+        span.material-symbols-outlined search
+        input(type='text' placeholder='Buscar candidato por nombre, carrera o habilidad...')
+      .fsel-wrap
+        span.material-symbols-outlined.fsel-icon work
+        select.fsel
+          option Todas las Vacantes
+          option Desarrollador Frontend React
+          option Analista de Datos
+          option Pasante de Marketing
+          option Cloud Data Engineer
+        span.material-symbols-outlined.fchev expand_more
+      .fsel-wrap
+        span.material-symbols-outlined.fsel-icon school
+        select.fsel
+          option Cualquier Facultad
+          option FIEC - Informatica
+          option FAECO - Economia
+          option FCI - Ciencias
+          option FDyRH - Derecho
+        span.material-symbols-outlined.fchev expand_more
+      .fsel-wrap
+        span.material-symbols-outlined.fsel-icon sort
+        select.fsel
+          option Mas recientes
+          option Mayor compatibilidad
+          option Nombre A-Z
+        span.material-symbols-outlined.fchev expand_more
+      button.btn-export
+        span.material-symbols-outlined tune
+        | Filtros
+
+    //- STATUS TABS
+    .status-tabs
+      button.stab.active(onclick='filterTab(this)')
+        | Todos
+        span.stab-count 128
+      button.stab(onclick='filterTab(this)')
+        span.candidates-inline-5()
+        | Nuevos
+        span.stab-count 24
+      button.stab(onclick='filterTab(this)')
+        span.candidates-inline-6()
+        | En Revision
+        span.stab-count 41
+      button.stab(onclick='filterTab(this)')
+        span.candidates-inline-7()
+        | Entrevistas
+        span.stab-count 18
+      button.stab(onclick='filterTab(this)')
+        span.candidates-inline-8()
+        | Aceptados
+        span.stab-count 12
+      button.stab(onclick='filterTab(this)')
+        span.candidates-inline-9()
+        | Rechazados
+        span.stab-count 33
+
+    //- TABLE
+    .table-card
+      .table-head
+        .th Candidato
+        .th.sort
+          | Compatibilidad
+          span.material-symbols-outlined unfold_more
+        .th Carrera / Facultad
+        .th Vacante Aplicada
+        .th Estado
+        .th Acciones
+
+      include ../components/candidate-row.pug
+      +candidateRow({ rowOnclick: 'openDrawer("juan")', avatarClass: 'candidates-inline-10', initials: 'JP', online: true, name: 'Juan Perez Garcia', email: 'juan.perez@up.ac.pa', ringClass: 'candidates-inline-11', scoreClass: 'candidates-inline-12', stroke: '#003876', score: 82, career: 'Ingenieria en Sistemas', faculty: 'FIEC &middot; 8vo Sem.', vacancyClass: 'vp-blue', vacancy: 'Desarrollador Frontend', statusClass: 'sb-review', statusLabel: 'En Revisión', actions: [{ primary: true, onclick: 'event.stopPropagation();openDrawer("juan")', icon: 'person', label: 'Perfil' }, { onclick: 'event.stopPropagation()', title: 'Agendar entrevista', icon: 'calendar_add_on' }, { class: 'danger', onclick: 'event.stopPropagation()', title: 'Rechazar', icon: 'person_remove' }] })
+      +candidateRow({ rowOnclick: 'openDrawer("maria")', avatarClass: 'candidates-inline-13', initials: 'ML', name: 'Maria Lopez Castillo', email: 'm.lopez@up.ac.pa', ringClass: 'candidates-inline-14', scoreClass: 'candidates-inline-15', stroke: '#C49A1A', score: 76, career: 'Lic. en Administracion', faculty: 'FAECO &middot; Egresada', vacancyClass: 'vp-gold', vacancy: 'Gerente de Proyectos', statusClass: 'sb-interview', statusLabel: 'Entrevista', actions: [{ primary: true, onclick: 'event.stopPropagation();openDrawer("maria")', icon: 'person', label: 'Perfil' }, { onclick: 'event.stopPropagation()', title: 'Agendar entrevista', icon: 'calendar_add_on' }, { class: 'danger', onclick: 'event.stopPropagation()', title: 'Rechazar', icon: 'person_remove' }] })
+      +candidateRow({ rowOnclick: 'openDrawer("carlos")', avatarClass: 'candidates-inline-16', initials: 'CR', name: 'Carlos Ruiz Mendez', email: 'c.ruiz@up.ac.pa', ringClass: 'candidates-inline-17', scoreClass: 'candidates-inline-18', stroke: '#22c55e', score: 93, career: 'Diseno Grafico y Multimedia', faculty: 'FAECO &middot; 10mo Sem.', vacancyClass: 'vp-green', vacancy: 'UI/UX Designer', statusClass: 'sb-accepted', statusLabel: 'Aceptado', actions: [{ primary: true, onclick: 'event.stopPropagation();openDrawer("carlos")', icon: 'person', label: 'Perfil' }, { onclick: 'event.stopPropagation()', title: 'Ver oferta enviada', icon: 'description' }, { onclick: 'event.stopPropagation()', title: 'Marcar contratado', icon: 'how_to_reg' }] })
+      +candidateRow({ rowOnclick: 'openDrawer("ana")', avatarClass: 'candidates-inline-19', initials: 'AB', name: 'Ana Beltran Soto', email: 'a.beltran@up.ac.pa', ringClass: 'candidates-inline-20', scoreClass: 'candidates-inline-21', stroke: '#94a3b8', score: 46, career: 'Ingenieria Industrial', faculty: 'FCI &middot; 6to Sem.', vacancyClass: 'vp-blue', vacancy: 'Analista de Datos', statusClass: 'sb-rejected', statusLabel: 'Rechazado', actions: [{ onclick: 'event.stopPropagation();openDrawer("ana")', icon: 'person', label: 'Perfil' }, { onclick: 'event.stopPropagation()', title: 'Sugerir otra vacante', icon: 'work_history' }] })
+      +candidateRow({ rowOnclick: 'openDrawer("luis")', avatarClass: 'candidates-inline-22', initials: 'LM', online: true, name: 'Luis Morales Arias', email: 'l.morales@up.ac.pa', ringClass: 'candidates-inline-23', scoreClass: 'candidates-inline-24', stroke: '#8b5cf6', score: 68, career: 'Ingenieria en Sistemas', faculty: 'FIEC &middot; 9no Sem.', vacancyClass: 'vp-purple', vacancy: 'Analista de Datos', statusClass: 'sb-new', statusLabel: 'Nuevo', actions: [{ primary: true, onclick: 'event.stopPropagation();openDrawer("luis")', icon: 'person', label: 'Perfil' }, { onclick: 'event.stopPropagation()', title: 'Agendar entrevista', icon: 'calendar_add_on' }, { class: 'danger', onclick: 'event.stopPropagation()', title: 'Rechazar', icon: 'person_remove' }] })
+
+      include ../components/table-footer.pug
+      +tableFooter({
+        infoBefore: 'Mostrando 5 de 128 candidatos',
+        infoMiddle: '',
+        infoAfter: '',
+        pages: [
+          { icon: 'chevron_left', iconClass: 'candidates-inline-25', disabled: true },
+          { label: '1', class: 'active' },
+          { label: '2' },
+          { label: '3' },
+          { label: '...' , class: 'candidates-inline-26' },
+          { label: '13' },
+          { icon: 'chevron_right', iconClass: 'candidates-inline-27' }
+        ]
+      })
+
+  //- DRAWER
+  #drawer-overlay.drawer-overlay(onclick='closeDrawer()')
+  #drawer.drawer
+    .drawer-header
+      .dh-left
+        #dh-avatar.dh-avatar.candidates-inline-33() JP
+        div
+          #dh-name.dh-name Juan Perez Garcia
+          #dh-sub.dh-sub Ingenieria en Sistemas &middot; FIEC
+      button.drawer-close(onclick='closeDrawer()')
+        span.material-symbols-outlined close
+    .drawer-tabs
+      button.dtab.active#dtab-perfil(onclick='switchDTab("perfil")')
+        span.material-symbols-outlined person
+        | Perfil
+      button.dtab#dtab-match(onclick='switchDTab("match")')
+        span.material-symbols-outlined radar
+        | Compatibilidad
+      button.dtab#dtab-proceso(onclick='switchDTab("proceso")')
+        span.material-symbols-outlined timeline
+        | Proceso
+    .drawer-body
+      //- PANEL: PERFIL
+      #dpanel-perfil.drawer-panel.active
+        .ds-title Informacion Personal
+        .ds-card
+          .ds-row
+            .ds-icon: span.material-symbols-outlined mail
+            div
+              .ds-label Correo Institucional
+              .ds-value juan.perez@up.ac.pa
+          .ds-row
+            .ds-icon: span.material-symbols-outlined call
+            div
+              .ds-label Telefono
+              .ds-value +507 6XXX-XXXX
+          .ds-row
+            .ds-icon: span.material-symbols-outlined location_on
+            div
+              .ds-label Ubicacion
+              .ds-value Panama, Panama
+          .ds-row
+            .ds-icon: span.material-symbols-outlined badge
+            div
+              .ds-label Cedula
+              .ds-value 8-XXX-XXXX
+        .ds-title Formacion Academica
+        .ds-card
+          .ds-row
+            .ds-icon: span.material-symbols-outlined school
+            div
+              .ds-label Carrera
+              .ds-value Ingenieria en Sistemas y Computacion
+          .ds-row
+            .ds-icon: span.material-symbols-outlined corporate_fare
+            div
+              .ds-label Facultad
+              .ds-value FIEC &mdash; Universidad de Panama
+          .ds-row
+            .ds-icon: span.material-symbols-outlined calendar_month
+            div
+              .ds-label Año / Semestre
+              .ds-value 2021 &mdash; 8vo Semestre
+          .ds-row
+            .ds-icon: span.material-symbols-outlined grade
+            div
+              .ds-label Indice Academico
+              .ds-value 1.9 / 3.0
+        .ds-title Experiencia Laboral
+        .ds-card
+          .ds-row
+            .ds-icon: span.material-symbols-outlined business_center
+            div
+              .ds-label Puesto Actual
+              .ds-value Desarrollador Frontend Jr. &mdash; TechSolutions
+          .ds-row
+            .ds-icon: span.material-symbols-outlined history_edu
+            div
+              .ds-label Experiencia Total
+              .ds-value 2 años
+        .ds-title Habilidades Tecnicas
+        div.candidates-inline-34()
+          span.candidates-inline-35() React.js
+          span.candidates-inline-36() Node.js
+          span.candidates-inline-37() HTML/CSS
+          span.candidates-inline-38() SQL
+          span.candidates-inline-39() Git
+          span.candidates-inline-40() Figma
+
+      //- PANEL: COMPATIBILIDAD
+      #dpanel-match.drawer-panel
+        .ds-title Compatibilidad General
+        div.candidates-inline-41()
+          div.candidates-inline-42() 82%
+          div
+            div.candidates-inline-43() Alta compatibilidad
+            div.candidates-inline-44() El perfil de este candidato cumple con la mayoria de los requisitos del puesto Desarrollador Frontend React.
+        .ds-title Desglose por Categoria
+        .match-detail-bar
+          .mdb-header
+            .mdb-label Formacion Academica
+            .mdb-pct.candidates-inline-45() 90%
+          .mdb-bar-bg: .mdb-bar.bar-blue.candidates-inline-46()
+        .match-detail-bar
+          .mdb-header
+            .mdb-label Experiencia Laboral
+            .mdb-pct.candidates-inline-47() 80%
+          .mdb-bar-bg: .mdb-bar.bar-blue.candidates-inline-48()
+        .match-detail-bar
+          .mdb-header
+            .mdb-label Habilidades Tecnicas
+            .mdb-pct.candidates-inline-49() 75%
+          .mdb-bar-bg: .mdb-bar.bar-gold.candidates-inline-50()
+        .match-detail-bar
+          .mdb-header
+            .mdb-label Idiomas
+            .mdb-pct.candidates-inline-51() 100%
+          .mdb-bar-bg: .mdb-bar.bar-green.candidates-inline-52()
+        .match-detail-bar
+          .mdb-header
+            .mdb-label Indice Academico
+            .mdb-pct.candidates-inline-53() 65%
+          .mdb-bar-bg: .mdb-bar.bar-red.candidates-inline-54()
+        .ds-title Puntos Destacados
+        div.candidates-inline-55()
+          div.candidates-inline-56()
+            span.material-symbols-outlined.candidates-inline-57() check_circle
+            | Carrera alineada con la vacante (FIEC)
+          div.candidates-inline-58()
+            span.material-symbols-outlined.candidates-inline-59() check_circle
+            | Domina React.js y Node.js (habilidades clave)
+          div.candidates-inline-60()
+            span.material-symbols-outlined.candidates-inline-61() warning
+            | Indice academico por debajo del umbral ideal
+          div.candidates-inline-62()
+            span.material-symbols-outlined.candidates-inline-63() cancel
+            | No tiene certificacion Scrum registrada
+
+      //- PANEL: PROCESO
+      #dpanel-proceso.drawer-panel
+        .ds-title Estado Actual
+        div.candidates-inline-64()
+          span.sbadge.sb-review.candidates-inline-65()
+            .sdot
+            | En Revision
+        .ds-title Historial del Proceso
+        .timeline
+          .tl-step
+            .tl-circle.tl-done
+              span.material-symbols-outlined send
+            div
+              .tl-title Postulacion Recibida
+              .tl-date 12 Oct, 2025 &mdash; 09:14 AM
+          .tl-step
+            .tl-circle.tl-current
+              span.material-symbols-outlined manage_search
+            div
+              .tl-title Perfil en Revision
+              .tl-date 13 Oct, 2025
+              .tl-note El equipo de RRHH esta evaluando el perfil del candidato. Tiempo estimado: 3-5 dias habiles.
+          .tl-step
+            .tl-circle.tl-pending
+              span.material-symbols-outlined groups
+            div
+              .tl-title Entrevista
+              .tl-date Pendiente
+          .tl-step
+            .tl-circle.tl-pending
+              span.material-symbols-outlined verified
+            div
+              .tl-title Decision Final
+              .tl-date Pendiente
+        .ds-title Notas Internas
+        textarea.candidates-inline-66( placeholder='Agregar nota interna sobre este candidato...')
+        button.candidates-inline-67()
+          span.material-symbols-outlined.candidates-inline-68() save
+          | Guardar Nota
+
+    .drawer-actions
+      button.dact-btn.dact-primary(onclick='')
+        span.material-symbols-outlined calendar_add_on
+        | Agendar Entrevista
+      button.dact-btn.dact-outline(onclick='')
+        span.material-symbols-outlined how_to_reg
+        | Aceptar
+      button.dact-btn.dact-danger(onclick='')
+        span.material-symbols-outlined person_remove
+        | Rechazar
+
+  script.
+    function openDrawer(key) {
+      document.getElementById('drawer-overlay').classList.add('open');
+      document.getElementById('drawer').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeDrawer() {
+      document.getElementById('drawer-overlay').classList.remove('open');
+      document.getElementById('drawer').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    function switchDTab(tab) {
+      document.querySelectorAll('.dtab').forEach(function(t){ t.classList.remove('active'); });
+      document.querySelectorAll('.drawer-panel').forEach(function(p){ p.classList.remove('active'); });
+      document.getElementById('dtab-' + tab).classList.add('active');
+      document.getElementById('dpanel-' + tab).classList.add('active');
+    }
+    function filterTab(btn) {
+      document.querySelectorAll('.stab').forEach(function(t){ t.classList.remove('active'); });
+      btn.classList.add('active');
+    }

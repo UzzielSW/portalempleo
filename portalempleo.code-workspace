@@ -1,0 +1,30 @@
+{
+  "folders": [
+    {
+      "name": "back",
+      "path": "backend"
+    },
+    {
+      "name": "front",
+      "path": "frontend"
+    },
+    {
+      "name": "root",
+      "path": "."
+    }
+  ],
+  "settings": {
+    "files.exclude": {
+      "**/.git": true,
+      "**/package-lock.json": true,
+      "**/.svn": true,
+      "**/.hg": true,
+      "**/.DS_Store": true,
+      "**/Thumbs.db": true,
+      "**/node_modules": true,
+      "**/wallet": true,
+      "**/backend": true,
+      "**/frontend": true
+    }
+  }
+}

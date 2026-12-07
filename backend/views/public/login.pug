@@ -1,0 +1,181 @@
+include ./components/head
+include ./components/navbar
+include ./components/menu-script
+
+doctype html
+html(lang='es')
+  head
+    +publicHead('Iniciar sesión - Portal de Empleo UP')
+    link(rel='stylesheet', href='/css/public-login.css')
+
+  +publicNavbar({ active: 'none', showLogin: false, showRegister: true })
+
+  //- ============================================================
+  //- MAIN
+  //- ============================================================
+  main.login-main
+
+    .login-card
+
+      //- Header con gradiente UP
+      .login-card-header
+        .login-logo-wrap
+          .login-logo-bg
+            //- Icono original basado en Material Symbols (lo dejamos comentado por si se necesita después)
+            //- span.material-symbols-outlined school
+            img.login-logo-image(src='/images/Portal-logo.png' alt='Portal de Empleo UP')
+        h1.login-card-title Iniciar Sesión
+
+      //- Formulario
+      .login-card-body
+
+        //- Campos
+        form(action='/login' method='POST')
+
+          .field-wrap.login-role-wrap
+            label.field-label(for='login-estamento') Tipo de acceso
+            .field-input-wrap
+              span.field-input-icon.material-symbols-outlined person_pin
+              select#login-estamento.field-select.login-role-select(name='estamento' required)
+                option(value='estudiante' selected) Estudiante / Egresado
+                option(value='empresa') Empresa
+
+          .form-divider
+
+          .field-group
+            .field-wrap
+              label.field-label(for='cedula') Cédula
+              .field-input-wrap
+                span.field-input-icon.material-symbols-outlined person
+                input#cedula.field-input(
+                  type='text'
+                  name='cedula'
+                  placeholder='8-888-8888'
+                  required
+                  autocomplete='cedula'
+                )
+
+            .field-wrap
+              label.field-label(for='password') Contraseña
+              .field-input-wrap
+                span.field-input-icon.material-symbols-outlined lock
+                input#password.field-input.login-password-input(
+                  type='password'
+                  name='password'
+                  placeholder='**************'
+                  required
+                  autocomplete='current-password'
+                )
+                button.field-toggle(type='button' onclick='togglePassword()' aria-label='Mostrar contraseña')
+                  span#toggle-icon.material-symbols-outlined.login-toggle-icon visibility
+
+          .forgot-row
+            button.forgot-btn(type='button' onclick='openModal()') &iquest;Olvidaste tu contraseña?
+
+          button.btn-submit(type='submit')
+            | Iniciar Sesión
+            span.material-symbols-outlined.login-submit-icon arrow_forward
+
+  //- ============================================================
+  //- FOOTER
+  //- ============================================================
+  footer.login-footer
+    | &copy; #{new Date().getFullYear()} Universidad de Panamá &mdash; Dirección de Tecnología de la Información y Comunicación.
+
+  //- ============================================================
+  //- MODAL RECUPERACIÓN DE CONTRASEÑA
+  //- ============================================================
+  #modal-password.modal-overlay(role='dialog' aria-modal='true' aria-labelledby='modal-title')
+    .modal-box
+
+      .modal-header
+        .modal-header-content
+          .modal-header-icon
+            span.material-symbols-outlined.modal-header-icon-symbol lock_reset
+          div
+            h2#modal-title.modal-title Recuperar contraseña
+            p.modal-subtitle Pasos según tu tipo de usuario
+        button.modal-close-btn(onclick='closeModal()' aria-label='Cerrar')
+          span.material-symbols-outlined.modal-close-icon close
+
+      .modal-body
+        p.modal-intro
+          | Selecciona tu tipo de usuario a continuación y sigue las instrucciones para recuperar el acceso a tu cuenta.
+
+        .recovery-steps
+
+          .recovery-step
+            .step-badge.step-badge-blue 1
+            .step-content
+              .step-role Estudiantes y Egresados
+              .step-title-text Recuperación por correo institucional
+              p.step-detail
+                | Usa tu correo @up.ac.pa. Recibirás un enlace de restablecimiento en tu bandeja de entrada. Revisa también la carpeta de spam.
+
+          .recovery-step
+            .step-badge.step-badge-gold 2
+            .step-content
+              .step-role Empresas registradas
+              .step-title-text Verificación por RUC y correo de contacto
+              p.step-detail
+                | Ingresa el RUC de tu empresa y el correo con el que te registraste. Recibirás las instrucciones para restablecer tu acceso.
+
+          .recovery-step
+            .step-badge.step-badge-teal 3
+            .step-content
+              .step-role Personal Administrativo
+              .step-title-text Contacta a la Dirección de Informática
+              p.step-detail
+                | El personal administrativo debe solicitar el restablecimiento directamente con la Dirección de Informática de la UP.
+
+      .modal-footer
+        .modal-contact-icon
+          span.material-symbols-outlined.modal-contact-symbol support_agent
+        p.modal-contact-text
+          | &iquest;Necesitas ayuda adicional?
+          br
+          | Escribenos a&nbsp;
+          a.modal-contact-link(href='mailto:vinculacion@up.ac.pa') vinculacion@up.ac.pa
+          | &nbsp;o visita&nbsp;
+          a.modal-contact-link(href='/contact') Contáctenos
+
+  //- ============================================================
+  //- SCRIPTS
+  //- ============================================================
+  +publicMenuScript()
+  script.
+    // Toggle password visibility
+    function togglePassword() {
+      var input = document.getElementById('password');
+      var icon = document.getElementById('toggle-icon');
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.textContent = 'visibility_off';
+      } else {
+        input.type = 'password';
+        icon.textContent = 'visibility';
+      }
+    }
+
+    // Modal
+    function openModal() {
+      document.getElementById('modal-password').classList.add('active');
+      document.body.classList.add('modal-open');
+    }
+
+    function closeModal() {
+      document.getElementById('modal-password').classList.remove('active');
+      document.body.classList.remove('modal-open');
+    }
+
+    // Close modal on overlay click
+    document.getElementById('modal-password').addEventListener('click', function(e) {
+      if (e.target === this) closeModal();
+    });
+
+    // Close modal on ESC
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    // Mobile menu behavior is provided by +publicMenuScript()

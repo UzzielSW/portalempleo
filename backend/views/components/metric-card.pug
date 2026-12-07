@@ -1,0 +1,18 @@
+mixin metricCard(config)
+  .kpi-card(class=config.cardClass, onclick=config.onclick)
+    if config.labelWithIcon
+      .kpi-label
+        .kpi-icon(class=config.iconClass)
+          span.material-symbols-outlined= config.icon
+        | #{config.label}
+      .kpi-value= config.value
+    else
+      .kpi-icon(class=config.iconClass)
+        span.material-symbols-outlined= config.icon
+      div
+        .kpi-label= config.label
+        .kpi-value= config.value
+    if config.trend
+      .kpi-trend(class=config.trendClass)
+        span.material-symbols-outlined(class=config.trendIconClass)= config.trendIcon
+        | #{config.trend}

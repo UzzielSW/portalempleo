@@ -1,0 +1,29 @@
+mixin docItem(config)
+  .doc-item(class=config.itemClass)
+    .doc-item-header
+      .doc-icon(class=config.iconContainerClass)
+        span.material-symbols-outlined(class=config.iconClass)= config.icon || 'picture_as_pdf'
+      .doc-info
+        .doc-name= config.name
+        .doc-meta(class=config.metaClass)
+          if config.metaIcon
+            span.material-symbols-outlined(class=config.metaIconClass)= config.metaIcon
+          != config.meta
+      .doc-status-icon
+        span.material-symbols-outlined(class=config.statusIconClass)= config.statusIcon
+    .doc-actions(class=config.actionsClass)
+      .doc-actions-left
+        if config.toggle
+          .doc-toggle-wrap(class=config.toggleWrapperClass)
+            label.doc-toggle
+              input(type='checkbox' checked=config.toggle.checked disabled=config.toggle.disabled)
+              .doc-toggle-slider
+            span(class=config.toggleLabelClass)= config.toggle.label || 'Valido'
+        if config.note !== undefined
+          input.doc-note(type='text' placeholder=config.notePlaceholder || 'Agregar nota...' value=config.note)
+        if config.pendingNotice
+          span(class=config.noticeClass)= config.pendingNotice
+      each action in (config.actions || [])
+        button.btn-doc-view(class=action.class onclick=action.onclick disabled=action.disabled)
+          span.material-symbols-outlined(class=action.iconClass)= action.icon
+          | #{action.label}

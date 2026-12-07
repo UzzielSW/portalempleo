@@ -1,0 +1,64 @@
+
+.topbar-avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--up-gold),#a07a10);display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Sora',sans-serif;font-size:0.78rem;font-weight:800;flex-shrink:0;border:2px solid rgba(196,154,26,0.4);}
+.page-grid{display:grid;grid-template-columns:1fr 300px;gap:1.5rem;align-items:start;}
+.card-body{padding:1.6rem 1.8rem;}
+.card-header{padding:1rem 1.6rem;border-bottom:1px solid #f1f5f9;display:flex;align-items:center;justify-content:space-between;}
+.card-action .material-symbols-outlined{font-size:0.9rem;}
+
+/* HERO HEADER */
+.hero-card{padding:2rem;display:flex;flex-wrap:wrap;gap:1.5rem;align-items:flex-start;margin-bottom:1.5rem;}
+.company-logo{width:96px;height:96px;border-radius:18px;background:linear-gradient(135deg,var(--up-blue),var(--up-blue-dark));border:4px solid #fff;box-shadow:0 4px 20px rgba(0,56,118,0.15);display:flex;align-items:center;justify-content:center;font-family:'Sora',sans-serif;font-size:1.8rem;font-weight:800;color:#fff;flex-shrink:0;overflow:hidden;}
+.hero-info{flex:1;min-width:180px;}
+.company-name{font-family:'Sora',sans-serif;font-size:1.6rem;font-weight:800;color:#0f172a;margin-bottom:6px;line-height:1.15;}
+.company-meta-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0.75rem 1rem;margin:1rem 0;}
+.company-meta{display:flex;align-items:center;gap:6px;min-width:0;font-size:0.8rem;line-height:1.4;color:#64748b;text-decoration:none;}
+.company-meta span:last-child{min-width:0;overflow-wrap:anywhere;}
+.company-meta[href]:hover{color:var(--up-blue);}
+.company-meta .material-symbols-outlined{font-size:0.95rem;color:var(--up-blue);font-variation-settings:'FILL' 1;}
+.hero-actions{display:flex;gap:8px;flex-wrap:wrap;}
+.btn-edit{display:inline-flex;align-items:center;gap:6px;background:var(--up-blue);color:#fff;font-family:'Sora',sans-serif;font-size:0.82rem;font-weight:700;padding:8px 18px;border-radius:10px;cursor:pointer;text-decoration:none;border:none;transition:background 0.2s;box-shadow:0 3px 12px rgba(0,56,118,0.2);}
+.btn-edit:hover{background:var(--up-gold);}
+.btn-edit .material-symbols-outlined{font-size:1rem;font-variation-settings:'FILL' 1;}
+.btn-outline{display:inline-flex;align-items:center;gap:6px;background:#f8fafc;color:#334155;font-family:'Sora',sans-serif;font-size:0.82rem;font-weight:700;padding:8px 18px;border-radius:10px;cursor:pointer;text-decoration:none;border:1.5px solid #e2e8f0;transition:all 0.2s;}
+.btn-outline:hover{border-color:var(--up-blue);color:var(--up-blue);}
+/* DESCRIPTION */
+.company-description-card .prose{width:100%;max-width:none;padding-left:1rem;border-left:3px solid var(--up-gold);text-align:justify;}
+.prose{font-size:0.88rem;color:#475569;line-height:1.85;}
+.prose p{margin-bottom:0.9rem;}
+.prose p:last-child{margin-bottom:0;}
+
+.info-row{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px solid #f8fafc;}
+.info-icon .material-symbols-outlined{font-size:0.95rem;color:#94a3b8;font-variation-settings:'FILL' 1;}
+.info-label{font-size:0.62rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#94a3b8;}
+.info-value{font-size:0.83rem;font-weight:600;color:#334155;}
+.info-link{font-size:0.83rem;font-weight:600;color:var(--up-blue);text-decoration:none;display:flex;align-items:center;gap:3px;}
+.info-link:hover{color:var(--up-gold);}
+.info-link .material-symbols-outlined{font-size:0.85rem;}
+.contact-person{display:flex;align-items:center;gap:10px;}
+.contact-avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--up-blue),var(--up-blue-dark));display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Sora',sans-serif;font-size:0.78rem;font-weight:800;flex-shrink:0;}
+.contact-name{font-family:'Sora',sans-serif;font-size:0.83rem;font-weight:700;color:#0f172a;}
+.contact-role{font-size:0.72rem;color:#94a3b8;}
+
+/* MAP */
+.map-card{border-radius:14px;overflow:hidden;height:160px;background:#dde4ed;position:relative;}
+.map-card iframe{width:100%;height:100%;border:none;display:block;}
+.map-label{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#fff;border-radius:8px;padding:5px 12px;font-family:'Sora',sans-serif;font-size:0.72rem;font-weight:700;color:#334155;box-shadow:0 3px 10px rgba(0,0,0,0.1);display:flex;align-items:center;gap:5px;}
+.map-label .material-symbols-outlined{font-size:0.85rem;color:var(--up-blue);font-variation-settings:'FILL' 1;}
+
+/* RESPONSIVE */
+@media(max-width:1024px){.page-grid{grid-template-columns:1fr;}.sidebar{flex-direction:row;flex-wrap:wrap;}.sidebar>*{flex:1;min-width:260px;}}
+@media(max-width:640px){.hero-card{display:block;padding:1.2rem;}.company-logo{width:72px;height:72px;font-size:1.4rem;margin-bottom:1rem;}.hero-info{min-width:0;}.company-meta-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:0.7rem;}.company-meta{font-size:0.74rem;}.company-description-card .card-body{padding:1.2rem;}.topbar-nav{display:none;}.modal-body{max-height:45vh;}.modal-footer,.modal-body{padding:1.2rem;}}
+.profile-inline-1 { display:none }
+.profile-inline-3 { padding-left:1rem;list-style:disc }
+.profile-inline-4 { color:var(--up-blue);font-weight:600 }
+.profile-inline-5 { font-size:1rem;font-variation-settings:"FILL" 1 }
+.profile-inline-6 { max-width:180px; width:100%; height:auto; display:block }
+.profile-inline-8 { font-size:1.1rem }
+.profile-inline-9 { text-align:right }
+.profile-inline-14 { display:flex;flex-direction:column;gap:1.5rem }
+.profile-inline-18 { font-size:1rem;font-variation-settings:"FILL" 1 }
+.profile-inline-40 { display:flex;flex-direction:column;gap:6px;margin-top:1rem }
+.profile-inline-41 { padding:6px 0 }
+.profile-inline-42 { padding:6px 0;border-bottom:none }
+.profile-inline-43 { overflow:hidden;border-radius:16px; }
+.profile-inline-44 { font-size:0.9rem }

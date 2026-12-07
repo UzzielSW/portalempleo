@@ -1,0 +1,24 @@
+mixin adminTopbar(config)
+  header.topbar
+    .topbar-inner
+      a.topbar-brand(href='/')
+        img(class=config.logoClass src='/images/Logo-PortalEmpleoUP.png' alt='Portal de Empleo UP')
+      div(class=config.navWrapperClass)
+        .admin-badge
+          span.material-symbols-outlined shield
+          | Admin
+        nav.topbar-nav
+          each item in config.navItems
+            a(class=item.class, href=item.href, onclick=item.onclick)
+              span.material-symbols-outlined= item.icon
+              | #{item.label}
+      .topbar-right
+        button.topbar-icon-btn(title='Notificaciones')
+          span.material-symbols-outlined(class=config.notificationClass) notifications
+          .notif-dot
+        .topbar-divider
+        .topbar-user
+          div
+            .topbar-user-name Carolina Perez
+            .topbar-user-sub Administrador
+          .topbar-avatar= config.avatar

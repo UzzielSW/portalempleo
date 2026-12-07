@@ -1,0 +1,16 @@
+mixin infoRow(config)
+  .info-row(class=config.rowClass)
+    div(class=config.iconContainerClass)
+      span.material-symbols-outlined(class=config.iconClass)= config.icon
+    div
+      div(class=config.labelClass)= config.label
+      if config.href
+        a(class=config.valueClass href=config.href)
+          | #{config.value}
+          if config.externalIcon
+            span.material-symbols-outlined(class=config.externalIconClass)= config.externalIcon
+      else
+        if config.valueHtml
+          div(class=config.valueClass)!= config.valueHtml
+        else
+          div(class=config.valueClass)= config.value

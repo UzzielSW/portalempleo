@@ -1,0 +1,92 @@
+include ./components/head
+include ./components/navbar
+include ./components/footer-strip
+include ./components/menu-script
+
+doctype html
+html(lang='es')
+  head
+    +publicHead('Contáctenos - Portal de Empleo UP')
+    link(rel='stylesheet', href='/css/public-contact.css')
+
+  +publicNavbar({ active: 'contact', showLogin: true, showRegister: true })
+
+  //- ============================================================
+  //- MAIN
+  //- ============================================================
+  main
+    .content-wrap
+
+      //- ---- CONTACT CARDS ----
+      .contact-grid
+
+        .contact-card.up-surface-card
+          .contact-card-icon.up-gradient-icon
+            span.material-symbols-outlined mail
+          .contact-card-title Correo electrónico
+          .contact-card-value brayan.puyol@up.ac.pa
+          p.contact-card-sub Para consultas sobre registro, convenios y soporte general del portal.
+          a.contact-card-link(href='mailto:brayan.puyol@up.ac.pa')
+            | Enviar correo
+            span.material-symbols-outlined.icon-sm arrow_forward
+
+        .contact-card.up-surface-card
+          .contact-card-icon.up-gradient-icon
+            span.material-symbols-outlined call
+          .contact-card-title Teléfono
+          .contact-card-value (507) 523-5000
+          p.contact-card-sub Ext. 2340 &mdash; Lunes a Viernes
+          p.contact-card-sub 8:00 AM &ndash; 4:00 PM (hora de Panama)
+
+        .contact-card.up-surface-card
+          .contact-card-icon.up-gradient-icon
+            span.material-symbols-outlined schedule
+          .contact-card-title Horario de Atención
+          .contact-card-value Lunes &ndash; Viernes
+          p.contact-card-sub 8:00 AM &ndash; 4:00 PM
+          p.contact-card-sub Sede Central, Ciudad Universitaria
+
+      //- ---- LOCATION ----
+      .location-card.up-surface-card
+
+        .location-info
+          .location-icon-wrap.up-gradient-icon
+            span.material-symbols-outlined location_on
+
+          h3.location-title Visita nuestra oficina
+
+          .location-address
+            strong Dirección de Vinculación con la Empresa y Seguimiento al Egresado
+            | Ciudad Universitaria &ldquo;Octavio Mendez Pereira&rdquo;
+            br
+            | Edificio Administrativo, Planta Baja
+            br
+            | Panamá, República de Panamá
+
+          a.btn-directions(href='https://maps.google.com/?q=Universidad+de+Panama+Ciudad+Universitaria' target='_blank' rel='noopener')
+            span.material-symbols-outlined.icon-md directions
+            | Como llegar
+
+        .location-map
+          iframe(
+            src='https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3940.5!2d-79.5339!3d8.9936!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8faca8d8d8d8d8d8%3A0x0!2sUniversidad+de+Panam%C3%A1!5e0!3m2!1ses!2spa!4v1234567890'
+            title='Ubicación Universidad de Panamá'
+            allowfullscreen
+            loading='lazy'
+            referrerpolicy='no-referrer-when-downgrade'
+          )
+          a.map-overlay-btn(
+            href='https://maps.google.com/?q=Universidad+de+Panama+Ciudad+Universitaria'
+            target='_blank'
+            rel='noopener'
+          )
+            span.material-symbols-outlined.icon-sm open_in_new
+            | Abrir en Google Maps
+
+  +publicFooterStrip()
+
+  //- ============================================================
+  //- SCRIPTS
+  //- ============================================================
+  +publicMenuScript()
+  //- El comportamiento responsive se gestiona con media queries en CSS.

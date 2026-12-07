@@ -1,0 +1,17 @@
+mixin panelFooter(config)
+  footer.footer-strip
+    .footer-brand
+      span.material-symbols-outlined(class=config.iconClass)= config.icon
+      span Portal de Empleo UP
+    if config.centerClass
+      span(class=config.centerClass) &copy; #{new Date().getFullYear()} Universidad de Panama &mdash; Dirección de Tecnología de la Información y Comunicación.
+    else
+      span &copy; #{new Date().getFullYear()} Universidad de Panama &mdash; Dirección de Tecnología de la Información y Comunicación.
+    if config.linksWrapper
+      div(class=config.linksWrapper)
+        each link in config.links
+          a(class=link.class href=link.href)= link.label
+    else
+      .footer-links
+        each link in config.links
+          a(href=link.href)= link.label

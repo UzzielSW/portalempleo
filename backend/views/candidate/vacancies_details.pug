@@ -1,0 +1,367 @@
+doctype html
+html(lang='es')
+  head
+    meta(charset='UTF-8')
+    meta(name='viewport', content='width=device-width, initial-scale=1.0')
+    title Analista de Sistemas Senior - Portal de Empleo UP
+    link(rel='preconnect', href='https://fonts.googleapis.com')
+    link(rel='preconnect', href='https://fonts.gstatic.com', crossorigin)
+    link(href='https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=DM+Sans:wght@400;500;600&display=swap', rel='stylesheet')
+    link(rel='stylesheet', href='https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200')
+    link(rel='stylesheet', href='/css/panel-common.css')
+    link(rel='stylesheet', href='/css/style.css')
+    link(rel='stylesheet', href='/css/candidate/vacancies_details.css')
+    link(rel="icon", type="image/x-icon", href="/images/favicon.ico")
+  include ../components/panel-topbar.pug
+  +panelTopbar({
+    logoClass: 'vacancies_details-inline-1',
+    navItems: [
+      { href: '/candidate/profile', label: 'Perfil' },
+      { href: '/candidate/vacancies', label: 'Vacantes', active: true },
+      { href: '/candidate/applications', label: 'Mis Postulaciones' }
+    ],
+    secondaryIcon: 'dark_mode',
+    secondaryIconClass: 'vacancies_details-inline-2',
+    secondaryTitle: 'Modo oscuro',
+    notificationIconClass: 'vacancies_details-inline-3',
+    userInfoClass: 'vacancies_details-inline-4',
+    userRoleClass: 'topbar-user-role',
+    avatarClass: 'topbar-avatar-placeholder',
+    userName: 'Ana Maria Garcia',
+    userRole: 'Estudiante',
+    avatar: 'AM'
+  })
+  //- MAIN
+  main.main-content
+
+    //- BREADCRUMB
+    .breadcrumb
+      a(href='/candidate/vacancies')
+        span.material-symbols-outlined.vacancies_details-inline-5() work
+        |  Vacantes
+      span.material-symbols-outlined.vacancies_details-inline-6() chevron_right
+      span.breadcrumb-current Detalle del Puesto
+
+    .detail-grid
+
+      //- ===== LEFT: JOB CONTENT =====
+      div.vacancies_details-inline-7()
+
+        //- JOB HEADER
+        .card
+          .job-header-card
+            .job-header-top
+              .job-header-left
+                .job-tags-row
+                  span.job-tag.tag-hybrid Hibrido
+                  span.job-tag.tag-full Tiempo Completo
+                  span.job-tag.tag-new Reciente
+                h1.job-title-main Analista de Sistemas Senior
+                .job-company-name Rootstack
+              .job-header-actions
+                button.action-btn.saved(title='Guardado' onclick='toggleBookmark(this)')
+                  span.material-symbols-outlined.vacancies_details-inline-8() bookmark
+                button.action-btn(title='Compartir' onclick='shareJob()')
+                  span.material-symbols-outlined share
+            .meta-strip
+              .meta-cell
+                .meta-label Salario
+                .meta-value A convenir
+              .meta-cell
+                .meta-label Experiencia
+                .meta-icon
+                  span.material-symbols-outlined history_edu
+                  .meta-value 3-5 años
+              .meta-cell
+                .meta-label Jornada
+                .meta-icon
+                  span.material-symbols-outlined schedule
+                  .meta-value Tiempo Completo
+              .meta-cell
+                .meta-label Nivel
+                .meta-icon
+                  span.material-symbols-outlined trending_up
+                  .meta-value Senior
+
+        //- JOB BODY
+        .card
+          .card-body
+
+            //- DESCRIPCION
+            .section
+              .section-heading
+                .section-heading-icon
+                  span.material-symbols-outlined description
+                .section-title Descripcion del Puesto
+              .prose
+                p Buscamos un Analista de Sistemas Senior apasionado por la tecnologia para unirse a nuestro equipo de desarrollo. Seras responsable de analizar, disenar y supervisar la implementacion de soluciones de software complejas que impactan a miles de usuarios.
+                p Trabajaras en un entorno agil, colaborando estrechamente con ingenieros de datos y arquitectos de soluciones para garantizar la escalabilidad y eficiencia de nuestros sistemas core.
+
+            //- RESPONSABILIDADES
+            .section
+              .section-heading
+                .section-heading-icon
+                  span.material-symbols-outlined checklist
+                .section-title Responsabilidades Principales
+              ul.req-list
+                li Liderar el relevamiento y documentacion de requerimientos con equipos de negocio y tecnologia.
+                li Disenar diagramas de arquitectura y flujos de procesos usando UML y herramientas CASE.
+                li Coordinar con el equipo de desarrollo la implementacion de soluciones bajo metodologia Scrum.
+                li Realizar pruebas de aceptacion y asegurar la calidad de los entregables antes del despliegue.
+                li Elaborar reportes ejecutivos de avance para la gerencia de proyectos.
+
+            //- REQUISITOS ACADEMICOS
+            .section
+              .section-heading
+                .section-heading-icon
+                  span.material-symbols-outlined school
+                .section-title Requisitos Academicos
+              ul.req-list
+                li Licenciatura en Ingenieria de Sistemas, Computacion o carreras afines.
+                li Certificaciones en metodologias Agiles &mdash;&nbsp;
+                  strong Scrum Master preferible.
+                li Maestria en Gestion de Proyectos Tecnologicos sera valorada positivamente.
+
+            //- EXPERIENCIA REQUERIDA
+            .section
+              .section-heading
+                .section-heading-icon
+                  span.material-symbols-outlined work_history
+                .section-title Experiencia Requerida
+              ul.req-list
+                li Minimo 3 años de experiencia en roles de analisis de requerimientos tecnicos.
+                li Experiencia comprobable trabajando con arquitecturas de microservicios.
+                li Dominio de herramientas de documentacion tecnica (UML, diagramas de flujo).
+                li Experiencia con plataformas cloud (AWS, Azure o GCP) sera un diferenciador.
+
+            //- HABILIDADES TECNICAS
+            .section
+              .section-heading
+                .section-heading-icon
+                  span.material-symbols-outlined psychology
+                .section-title Habilidades Tecnicas Requeridas
+              .skill-tags
+                span.skill-tag SQL
+                span.skill-tag UML
+                span.skill-tag Scrum / Agile
+                span.skill-tag JIRA
+                span.skill-tag Confluence
+                span.skill-tag REST APIs
+                span.skill-tag Microservicios
+                span.skill-tag Azure DevOps
+                span.skill-tag Python (basico)
+
+            //- IDIOMAS
+            .section
+              .section-heading
+                .section-heading-icon
+                  span.material-symbols-outlined translate
+                .section-title Idiomas Requeridos
+              .lang-tags
+                .lang-tag
+                  span.material-symbols-outlined language
+                  | Español
+                  span.lang-level Nativo
+                .lang-tag
+                  span.material-symbols-outlined language
+                  | Ingles
+                  span.lang-level Avanzado (C1)
+
+            //- BENEFICIOS
+            .section
+              .section-heading
+                .section-heading-icon
+                  span.material-symbols-outlined redeem
+                .section-title Beneficios Ofrecidos
+              .benefits-grid
+                .benefit-item
+                  .benefit-icon
+                    span.material-symbols-outlined health_and_safety
+                  div
+                    .benefit-name Seguro Medico Privado
+                    .benefit-desc Cobertura completa para el colaborador.
+                .benefit-item
+                  .benefit-icon
+                    span.material-symbols-outlined laptop_mac
+                  div
+                    .benefit-name Equipamiento Premium
+                    .benefit-desc Laptop de ultima generacion y perifericos.
+                .benefit-item
+                  .benefit-icon
+                    span.material-symbols-outlined fitness_center
+                  div
+                    .benefit-name Gimnasio y Bienestar
+                    .benefit-desc Subsidio mensual para centros deportivos.
+                .benefit-item
+                  .benefit-icon
+                    span.material-symbols-outlined school
+                  div
+                    .benefit-name Capacitacion Continua
+                    .benefit-desc Acceso a plataformas de aprendizaje online.
+                .benefit-item
+                  .benefit-icon
+                    span.material-symbols-outlined payments
+                  div
+                    .benefit-name Bono de Desempeno
+                    .benefit-desc Evaluacion anual con bonificacion.
+                .benefit-item
+                  .benefit-icon
+                    span.material-symbols-outlined home_work
+                  div
+                    .benefit-name Trabajo Hibrido
+                    .benefit-desc 3 dias oficina / 2 dias remoto.
+
+      //- ===== RIGHT: SIDEBAR =====
+      .sidebar
+
+        //- APPLY CTA
+        .apply-card
+          .apply-match
+            .match-label Compatibilidad con tu perfil
+            .match-pct 78%
+          .match-bar-bg
+            .match-bar.vacancies_details-inline-9()
+          .match-items
+            .match-item
+              span.material-symbols-outlined.mi-ok check_circle
+              span.mi-text-ok Formacion academica alineada
+            .match-item
+              span.material-symbols-outlined.mi-ok check_circle
+              span.mi-text-ok Experiencia en frontend relevante
+            .match-item
+              span.material-symbols-outlined.mi-warn warning
+              span.mi-text-warn Ingles: subir nivel a C1 recomendado
+            .match-item
+              span.material-symbols-outlined.mi-miss radio_button_unchecked
+              span.mi-text-miss Certificacion Scrum no registrada
+          button.btn-apply(onclick='postularAhora()')
+            span.material-symbols-outlined.vacancies_details-inline-10() how_to_reg
+            | Postularse Ahora
+          .apply-note
+            span.material-symbols-outlined lock
+            | Postulacion segura via Portal UP
+
+        //- COMPANY
+        .card
+          .company-card
+            .company-header
+              .company-logo RS
+              div
+                .company-name Rootstack
+                .company-ruc RUC: 1234567-1-99
+            .company-desc Empresa lider en desarrollo de software con presencia regional, enfocada en soluciones escalables y transformacion digital para grandes empresas en Panama y Latinoamerica.
+            a.company-link(href='/empresas/rootstack')
+              | Ver perfil de empresa
+              span.material-symbols-outlined arrow_forward
+
+        //- DETALLES DE PUBLICACION
+        .card
+          .posting-card
+            .posting-card-title
+              span.material-symbols-outlined info
+              | Detalles de la Publicacion
+            .detail-row
+              .detail-row-icon
+                span.material-symbols-outlined event
+              div
+                .detail-row-label Fecha de Cierre
+                .detail-row-value.urgent 15 de Diciembre, 2025
+            .detail-row
+              .detail-row-icon
+                span.material-symbols-outlined location_on
+              div
+                .detail-row-label Ubicacion
+                .detail-row-value Torres de las Americas, Piso 15, Ciudad de Panama
+            .detail-row
+              .detail-row-icon
+                span.material-symbols-outlined business_center
+              div
+                .detail-row-label Modalidad
+                .detail-row-value Hibrido &mdash; 3 dias presencial
+            .detail-row
+              .detail-row-icon
+                span.material-symbols-outlined group
+              div
+                .detail-row-label Solicitudes recibidas
+                .solicitudes-bar
+                  div.vacancies_details-inline-11()
+                    .detail-row-value 45 / 100
+                  .sol-track
+                    .sol-fill.vacancies_details-inline-12()
+                  .sol-text 55 cupos disponibles
+
+
+  //- MODAL POSTULACION
+  #modal-apply.vacancies_details-inline-25()
+    div.vacancies_details-inline-26()
+      div.vacancies_details-inline-27()
+        div.vacancies_details-inline-28()
+          span.material-symbols-outlined.vacancies_details-inline-29() how_to_reg
+        div
+          div.vacancies_details-inline-30() Confirmar Postulacion
+          div.vacancies_details-inline-31() Analista de Sistemas Senior &mdash; Rootstack
+      div.vacancies_details-inline-32()
+        p.vacancies_details-inline-33() Su CV y perfil del Portal de Empleo UP seran enviados a Rootstack. Podra dar seguimiento a esta postulacion desde la seccion Mis Postulaciones.
+        div.vacancies_details-inline-34()
+          span.material-symbols-outlined.vacancies_details-inline-35() info
+          | Asegurese de que su CV este actualizado antes de postularse.
+        div.vacancies_details-inline-36()
+          button.vacancies_details-inline-37( onclick='confirmApply()')
+            span.material-symbols-outlined.vacancies_details-inline-38() send
+            | Confirmar y Enviar
+          button.vacancies_details-inline-39( onclick='closeModal()') Cancelar
+
+  script.
+    function toggleBookmark(btn) {
+      var icon = btn.querySelector('.material-symbols-outlined');
+      if(btn.classList.contains('saved')) {
+        btn.classList.remove('saved');
+        icon.style.fontVariationSettings = '"FILL" 0';
+      } else {
+        btn.classList.add('saved');
+        icon.style.fontVariationSettings = '"FILL" 1';
+      }
+    }
+
+    function shareJob() {
+      if(navigator.share) {
+        navigator.share({ title: 'Analista de Sistemas Senior - Rootstack', url: window.location.href });
+      } else {
+        navigator.clipboard.writeText(window.location.href).then(function(){
+          alert('Enlace copiado al portapapeles.');
+        });
+      }
+    }
+
+    function postularAhora() {
+      var m = document.getElementById('modal-apply');
+      m.style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      var m = document.getElementById('modal-apply');
+      m.style.display = 'none';
+      document.body.style.overflow = '';
+    }
+
+    function confirmApply() {
+      closeModal();
+      var btn = document.querySelector('.btn-apply');
+      btn.style.background = '#22c55e';
+
+      btn.disabled = true;
+    }
+
+    document.getElementById('modal-apply').addEventListener('click', function(e) {
+      if(e.target === this) closeModal();
+    });
+
+    function applyR() {
+      var w = window.innerWidth;
+      var g = document.querySelector('.detail-grid');
+      if(!g) return;
+      g.style.gridTemplateColumns = w < 1024 ? '1fr' : '1fr 340px';
+    }
+    applyR();
+    window.addEventListener('resize', applyR);
